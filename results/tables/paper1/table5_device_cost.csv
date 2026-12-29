@@ -1,0 +1,30 @@
+section,quantity,value,status,source
+latency,240 MHz,5-min windows 88.7 / 92.1 / 190;  15-min windows 78.3 / 80.1 / 163,measured,latency_summary_final.csv
+latency,160 MHz,5-min windows 131.6 / 136.8 / 230;  15-min windows 116.0 / 118.3 / 196,measured,latency_summary_final.csv
+latency,80 MHz,5-min windows 261.5 / 272.4 / 341;  15-min windows 230.2 / 236.1 / 304,measured,latency_summary_final.csv
+latency,"Range caused by code placement (240 MHz, same model and features)",87.6 to 103.0 us (median),measured (padding test),escalation_on_board/LATENCY_CAUSE.md
+latency,"Escalation step at 240 MHz: every window / when a window is sent (5 min, 15 min)","0.76 us / 4.45 us, 2.05 us",measured; USB or Bluetooth transfer time not included,latency_summary_final.csv
+memory,Flash image of stage 1 (against an empty baseline),"55,424 B (code +36,900, data +18,332)",measured (size report),memory_final.csv
+memory,Model file (int8),"4,880 B",measured,e20_export.json
+memory,"Static RAM, 16 KB arena build","18,232 B",measured (size report),memory_final.csv
+memory,"Static RAM, 2 KB arena build (recommended)","3,896 B",measured (size report),memory_final.csv
+memory,"Tensor arena used / stack used (main task, benchmark task)","1,164 B / 3,224 B, 3,828 B",measured on board (test firmware tasks),final_device/raw/heap_stack_240MHz_rep*.txt
+match,Windows compared (with a reading),"9,657",measured,equivalence.md
+match,Bit-exact int8 output / maximum difference,"96.70% of 9,657 windows / 1 int8 step",measured,equivalence.md
+match,"Decision flips at 0.531 (stage 1 threshold, 0.1 target)","0 of 9,657",computed from stored board outputs,equivalence_screener.md (from the stored outputs)
+match,"Decision flips at 0.362 (stage 1 threshold, 0.2 target)","0 of 9,657",computed from stored board outputs,equivalence_screener.md (from the stored outputs)
+match,"Decision flips at 0.245 (stage 1 threshold, 0.5 target)","1 of 9,657",computed from stored board outputs,equivalence_screener.md (from the stored outputs)
+match,Decision flips at 0.085 (screener threshold),"1 of 9,657",computed from stored board outputs,equivalence_screener.md (from the stored outputs)
+match,"Escalation replay over USB: windows sent, board / PC","438 / 437 (52,944 / 52,792 B); 0 missed, 1 extra, 0 lost or damaged","measured (USB serial, not Bluetooth)",escalation_on_board/comparison.json
+energy,"240 MHz, 5-min windows (low to high)",15.0 to 25.7 uJ,"estimate from datasheet currents, not measured",energy_estimate_final.csv
+energy,"160 MHz, 5-min windows (low to high)",17.3 to 30.1 uJ,"estimate from datasheet currents, not measured",energy_estimate_final.csv
+energy,"80 MHz, 5-min windows (low to high)",24.5 to 42.8 uJ,"estimate from datasheet currents, not measured",energy_estimate_final.csv
+energy,Compute energy per day at 240 MHz: 288 windows (5 min) / 96 windows (15 min),4.3 to 7.4 mJ / 1.3 to 2.2 mJ,"estimate from datasheet currents, not measured",energy_estimate_final.csv
+bytes,5-min sampling: every reading (6 B) / escalated windows only (share 0.069) / phone stream (9 B per reading),"1,728 / 3,031 / 2,592 B",computed offline,bytes_per_day.csv; phone_cli/MESSAGE.md
+bytes,15-min sampling: every reading (6 B) / escalated windows only (share 0.126) / phone stream (9 B per reading),576 / 678 / 864 B,computed offline,bytes_per_day.csv; phone_cli/MESSAGE.md
+bytes,5-min sampling: flagged-only uses less data only if fewer than this share of windows are flagged,3.9%,computed offline,bytes_per_day.csv
+phone,"Decisions that differ from the PC, at the 0.1 / 0.2 / 0.3 / 0.5 targets (9,657 rows)",0 / 2 / 3 / 1 (all extra phone alarms),measured on phone,results/phone/PHONE_SUMMARY.md
+phone,Board flag against PC float screener at 0.0846,"14 of 9,657 rows",computed,results/phone/PHONE_SUMMARY.md
+phone,"Time per flagged decision, median / p95 / max (3 repeats, 2 scheduling modes)","127-150 / 200-332 / 377-1,120 us",measured on phone,results/phone/run_*/compare_*.json
+phone,"Time per reading, all readings (filter only on flagged), median",1.8-2.1 us,measured on phone,results/phone/run_*/compare_*.json
+phone,Peak memory / program / model file,"412-420 kB / 230,744 B / 255,298 B",measured on phone,results/phone/PHONE_SUMMARY.md

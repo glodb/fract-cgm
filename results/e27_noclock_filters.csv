@@ -1,0 +1,9 @@
+model,screener,variant,n_train_rows,n_val_flagged
+cascade__rules__full,rules,full,74830,11084
+cascade__rules__no_rel,rules,no_rel,74830,11084
+cascade__s1_r50__full,s1_r50,full,79059,11118
+cascade__s1_r50__no_rel,s1_r50,no_rel,79059,11118
+cascade__s1_r55__full,s1_r55,full,111689,16231
+cascade__s1_r55__no_rel,s1_r55,no_rel,111689,16231
+cascade__s1_r60__full,s1_r60,full,157810,23238
+cascade__s1_r60__no_rel,s1_r60,no_rel,157810,23238

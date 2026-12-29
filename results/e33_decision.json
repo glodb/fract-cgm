@@ -1,0 +1,8 @@
+{
+ "rule": "adopt insulin in stage 2 only if the 95% CI of the A1-A0 recall gain at 0.2 FA/day is entirely above zero",
+ "gain": -0.0021523355391754873,
+ "ci_lo": -0.01029996085169489,
+ "ci_hi": 0.006210604316391868,
+ "persons": 125,
+ "adopt_insulin_in_stage2": false
+}

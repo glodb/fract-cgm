@@ -1,0 +1,16 @@
+source,persons,modality_share_rows,algorithms
+AZT1D,23,AID=1.00,Control-IQ
+BrisT1D,19,AID=0.06; NA=0.87; SAP=0.08,NA; 780G Advanced HCL; 640G; Basal-Bolus; Omnipod 5
+CTR3,30,AID=1.00,NA
+DCLP3,112,AID=1.00,Control-IQ
+DCLP5,100,AID=0.89; SAP=0.11,Control-IQ; Basal-IQ
+Flair,113,AID=1.00,SmartGuard; 780G Advanced HCL
+HUPA-UCM,22,MDI=0.86; SAP=0.14,NA
+IOBP2,332,AID=1.00,iLet Bionic Pancreas
+Loop,845,AID=1.00,LoopAlgorithm
+OhioT1DM,12,SAP=1.00,NA
+PEDAP,65,AID=1.00,Control-IQ
+ReplaceBG,208,NA=0.02; SAP=0.98,Basal-Bolus; NA
+SIESTA,5,SAP=1.00,Basal-Bolus
+ShanghaiT1DM,12,MDI=0.59; SAP=0.41,NA
+T1D-UOM,14,MDI=0.39; SAP=0.61,Basal-Bolus; MDI

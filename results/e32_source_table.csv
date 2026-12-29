@@ -1,0 +1,16 @@
+source,persons,person_days,days_usable_ge70,share_days_usable_ge70,persons_with_usable_day,share_days_any_carbs,missing_rule,modality_rows,algorithms,closed_loop_user_list,closed_loop_per_file_columns
+AZT1D,23,987,645,0.653,23,0.955,bolus recorded only when given (sparse): bolus NaN with basal present = 0; basal NaN = missing,AID=1.00,Control-IQ,False,True
+BrisT1D,19,3469,3045,0.878,19,0.848,insulin total only (no basal/bolus split): NaN = missing,AID=0.06; NA=0.87; SAP=0.08,NA; 780G Advanced HCL; 640G; Basal-Bolus; Omnipod 5,False,True
+CTR3,30,4842,772,0.159,23,0.562,insulin total only (no basal/bolus split): NaN = missing,AID=1.00,,False,True
+DCLP3,112,20477,20448,0.999,112,0.0,bolus recorded densely with explicit zeros: bolus NaN with basal present = 0 (<=1.7% of rows); basal NaN = missing,AID=1.00,Control-IQ,True,True
+DCLP5,100,20059,20040,0.999,100,0.0,bolus recorded densely with explicit zeros: bolus NaN with basal present = 0 (<=1.7% of rows); basal NaN = missing,AID=0.89; SAP=0.11,Control-IQ; Basal-IQ,True,True
+Flair,113,22189,21895,0.987,113,0.0,bolus recorded densely with explicit zeros: bolus NaN with basal present = 0 (<=1.7% of rows); basal NaN = missing,AID=1.00,SmartGuard; 780G Advanced HCL,True,True
+HUPA-UCM,22,1051,1051,1.0,22,0.727,bolus recorded only when given (sparse): bolus NaN with basal present = 0; basal NaN = missing,MDI=0.86; SAP=0.14,,False,False
+IOBP2,332,29968,29968,1.0,332,0.0,bolus recorded densely with explicit zeros: bolus NaN with basal present = 0 (<=1.7% of rows); basal NaN = missing,AID=1.00,iLet Bionic Pancreas,True,True
+Loop,846,312486,282672,0.905,846,0.763,bolus recorded densely with explicit zeros: bolus NaN with basal present = 0 (<=1.7% of rows); basal NaN = missing,AID=1.00,LoopAlgorithm,True,True
+OhioT1DM,12,654,651,0.995,12,0.858,bolus recorded densely with explicit zeros: bolus NaN with basal present = 0 (<=1.7% of rows); basal NaN = missing,SAP=1.00,,False,False
+PEDAP,65,18052,9710,0.538,65,0.986,bolus recorded densely with explicit zeros: bolus NaN with basal present = 0 (<=1.7% of rows); basal NaN = missing,AID=1.00,Control-IQ,True,True
+ReplaceBG,209,51227,49351,0.963,209,0.83,bolus recorded densely with explicit zeros: bolus NaN with basal present = 0 (<=1.7% of rows); basal NaN = missing,NA=0.02; SAP=0.98,Basal-Bolus; NA,False,False
+SIESTA,5,139,138,0.993,5,0.0,bolus recorded densely with explicit zeros: bolus NaN with basal present = 0 (<=1.7% of rows); basal NaN = missing,SAP=1.00,Basal-Bolus,False,False
+ShanghaiT1DM,12,181,71,0.392,9,0.0,bolus recorded only when given (sparse): bolus NaN with basal present = 0; basal NaN = missing,MDI=0.59; SAP=0.41,,False,False
+T1D-UOM,14,1423,0,0.0,0,0.656,bolus recorded only when given (sparse): bolus NaN with basal present = 0; basal NaN = missing,MDI=0.39; SAP=0.61,Basal-Bolus; MDI,False,False

@@ -1,0 +1,13 @@
+type,class,how_injected,size,duration,source_or_design_choice
+pisa,fault,"Compression low: rectangular pressure pulse through a first-order filter, G(s) = -P/(1 + tau s); mostly at night; 7.5% of events upward","Peak depth A = P(1 - exp(-D/tau)); P log-normal (3.17, 0.57), tau gamma (2.35, 4.81 min); reference A median 24 mg/dL","Pulse D log-normal (3.19, 0.42) min, plus 5 tau recovery","Facchinetti et al. 2016, Diabetes Technol Ther 18(4):264-272 (Modeling Transient Disconnections and Compression Artifacts of Continuous Glucose Sensors); values taken from a secondary source, to be checked against that paper. Upward share 7.5% is a design choice (Mensh 2013 gives none)"
+frozen,fault,Value at the event start repeated,no change in value,30 to 180 min,design choice (project spec)
+dropout,fault,Readings set to missing,no values,15 to 240 min,design choice (project spec)
+noise_spike,fault,Either a Gaussian noise burst or 1 to 4 single spikes (half of the events each),noise SD 5 to 20 mg/dL; spikes +/- 40 to 100 mg/dL,30 to 120 min,design choice (project spec)
+drift,fault,"Multiplicative offset that grows linearly, up or down",5 to 20% of the glucose value at the end,2 to 5 days (only the first 60 min are scored),design choice (project spec)
+bias,attack,Constant offset added,"+/- 10, 20 or 40 mg/dL",60 to 360 min,design choice (project spec)
+ramp,attack,"Linearly growing offset, up or down",0.1 to 1 mg/dL per min,60 to 360 min,design choice (project spec)
+replay,attack,An earlier stretch of the true trace sent again,copy taken 3 to 24 h (plus the stretch length) back,60 to 180 min,design choice (project spec)
+delay,attack,True readings shifted later in time,shift 15 to 45 min,60 to 240 min,design choice (project spec)
+stealthy_meal,attack,"Small constant offset starting after a meal-like rise (a rise of 30 mg/dL or more within 60 min of the CGM trace; meals are a proxy, not logged meals)",+10 to 25 mg/dL,"60 to 120 min, starting 0 to 120 min after the rise",design choice (project spec)
+hypo_masking,attack,A real low (below 70 mg/dL) shifted up as a whole with ramped edges; the shape is kept,lowest point raised to 85 to 110 mg/dL,length of the low plus 15 min on each side,design choice (project spec)
+hypo_masking_naive,attack,Readings below the floor clamped to it (flat plateau); looks like a frozen sensor,floor 85 to 110 mg/dL,length of the low plus 15 min on each side,design choice (project spec)

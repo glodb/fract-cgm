@@ -1,0 +1,12 @@
+type,n,median_abs_offset_last_reading,median_abs_offset_next_reading
+bias,45,20.0,0.0
+delay,48,10.0,0.0
+drift,19,15.0,0.0
+frozen,37,28.0,0.0
+hypo_masking,15,13.0,0.0
+hypo_masking_naive,13,0.0,0.0
+noise_spike,48,3.5,0.0
+pisa,44,0.0,0.0
+ramp,48,76.36961113414299,0.0
+replay,36,50.39999999999999,0.0
+stealthy_meal,57,18.0,0.0

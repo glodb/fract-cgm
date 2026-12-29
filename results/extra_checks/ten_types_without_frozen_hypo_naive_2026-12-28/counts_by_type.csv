@@ -1,0 +1,37 @@
+method,type,events,caught
+FRACT,bias,570,193
+FRACT,delay,534,103
+FRACT,drift,293,19
+FRACT,dropout,587,0
+FRACT,frozen,582,555
+FRACT,hypo_masking,237,9
+FRACT,hypo_masking_naive,284,271
+FRACT,noise_spike,620,449
+FRACT,pisa,531,59
+FRACT,ramp,625,29
+FRACT,replay,492,299
+FRACT,stealthy_meal,602,114
+Stage 1 alone,bias,570,129
+Stage 1 alone,delay,534,71
+Stage 1 alone,drift,293,11
+Stage 1 alone,dropout,587,1
+Stage 1 alone,frozen,582,569
+Stage 1 alone,hypo_masking,237,3
+Stage 1 alone,hypo_masking_naive,284,277
+Stage 1 alone,noise_spike,620,404
+Stage 1 alone,pisa,531,35
+Stage 1 alone,ramp,625,23
+Stage 1 alone,replay,492,225
+Stage 1 alone,stealthy_meal,602,30
+Kalman + chi-square,bias,570,32
+Kalman + chi-square,delay,534,59
+Kalman + chi-square,drift,293,14
+Kalman + chi-square,dropout,587,1
+Kalman + chi-square,frozen,582,37
+Kalman + chi-square,hypo_masking,237,6
+Kalman + chi-square,hypo_masking_naive,284,19
+Kalman + chi-square,noise_spike,620,453
+Kalman + chi-square,pisa,531,26
+Kalman + chi-square,ramp,625,25
+Kalman + chi-square,replay,492,230
+Kalman + chi-square,stealthy_meal,602,35

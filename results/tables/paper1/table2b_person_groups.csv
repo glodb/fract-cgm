@@ -1,0 +1,7 @@
+group,used_for,persons,series_5min,series_15min,datasets,events,injection_seeds
+TRAIN,"Stage-1 network, forecaster, baselines and stage-2 models are trained",303,268,60,MetaboNet 247; CGMacros 24; ShanghaiT2DM 24; ShanghaiT1DM 8,not tabulated,"100, 101"
+VAL0,"Early stopping, alert thresholds, device timeout rule",89,79,17,MetaboNet 72; ShanghaiT2DM 8; CGMacros 7; ShanghaiT1DM 2,not tabulated,200
+FILT,Screener threshold and XGBoost filter are trained (stage-1 scores on these persons are out of sample),196,172,31,MetaboNet 165; ShanghaiT2DM 24; CGMacros 7,not tabulated,"110, 111"
+DEV1,Filter design chosen among 5 variants; thresholds for the test table set here,56,49,7,MetaboNet 49; ShanghaiT2DM 7,408 (5 min) + 58 (15 min),300
+DEV2,Chosen design confirmed once,26,26,0,MetaboNet 26,212 (5 min) + 0 (15 min),301
+TEST,One locked pass; nothing is chosen on these persons,89,79,18,MetaboNet 72; ShanghaiT2DM 8; CGMacros 7; ShanghaiT1DM 2,"5,957 (5 min) + 1,007 (15 min), 10 seeds pooled",1 to 10

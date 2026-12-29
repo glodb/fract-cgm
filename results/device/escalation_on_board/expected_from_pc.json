@@ -1,0 +1,58 @@
+{
+ "written_at": "2026-12-23T19:09:46",
+ "THR_S": 0.08461980133373292,
+ "Q_ESC": -50,
+ "rows_total": 9696,
+ "rows_with_reading": 9657,
+ "sent_windows_pc": 437,
+ "sent_bytes_pc": 52792,
+ "per_series": {
+  "0": {
+   "step": 5,
+   "windows": 104,
+   "bytes": 15808
+  },
+  "1": {
+   "step": 15,
+   "windows": 38,
+   "bytes": 2128
+  },
+  "2": {
+   "step": 5,
+   "windows": 113,
+   "bytes": 17176
+  },
+  "3": {
+   "step": 5,
+   "windows": 78,
+   "bytes": 11856
+  },
+  "4": {
+   "step": 15,
+   "windows": 104,
+   "bytes": 5824
+  }
+ },
+ "by_step": {
+  "5": {
+   "windows": 295,
+   "bytes": 44840,
+   "share_of_scored": 0.03806942831333075
+  },
+  "15": {
+   "windows": 142,
+   "bytes": 7952,
+   "share_of_scored": 0.07442348008385745
+  }
+ },
+ "payload_bytes": {
+  "5": 152,
+  "15": 56
+ },
+ "sha256_inputs": {
+  "results/final_thresholds.json": "9e1e297343822fd87af809400772402b7122ea9d08bc287e32326b28a1662aa8",
+  "results/device/golden_pc.csv": "f82120dd199f0461a4e55ffa6d8bcca5df91da9fa5ff326a4d64ad3420ad5eb2",
+  "results/device/e20_export.json": "5466adc89afa0dd647876ed0cd9d46e58ee8c7b059a1252398eadea882ea5508",
+  "data/interim/golden/golden_py.npz": "9062d088adc7ac2c429b56b238fe545dbc1885a75a1c2c8300e8caa82a8101ea"
+ }
+}

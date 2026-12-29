@@ -1,0 +1,17 @@
+variant,sampling_min,val_recall_at_fa_0.3,val_recall_at_fa_0.5,experiment,settings,date,screener_train_thr
+cascade__rules__full,5,0.3259005145797599,0.35752339120351817,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,
+cascade__rules__full,15,0.25075445816186553,0.27037037037037037,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,
+cascade__rules__no_rel,5,0.32048753133658797,0.34914294265946794,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,
+cascade__rules__no_rel,15,0.2709876543209876,0.2967452300785634,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,
+cascade__s1_r50__full,5,0.3404914125325789,0.3732726887274269,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.1242500116770214
+cascade__s1_r50__full,15,0.48309919114516814,0.5075445816186557,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.1242500116770214
+cascade__s1_r50__no_rel,5,0.34420928944773843,0.370263527210354,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.1242500116770214
+cascade__s1_r50__no_rel,15,0.4819753086419753,0.513924777490669,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.1242500116770214
+cascade__s1_r55__full,5,0.34939005145797597,0.3818993188757535,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.09753158346768065
+cascade__s1_r55__full,15,0.4655692729766804,0.5171838505171839,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.09753158346768065
+cascade__s1_r55__no_rel,5,0.34325150085763295,0.37503628447024673,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.09753158346768065
+cascade__s1_r55__no_rel,15,0.4666666666666666,0.5348583877995643,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.09753158346768065
+cascade__s1_r60__full,5,0.3547330116541896,0.3800656275635767,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.0772930458188057
+cascade__s1_r60__full,15,0.4444444444444444,0.5402298850574713,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.0772930458188057
+cascade__s1_r60__no_rel,5,0.3459086825124561,0.37537872108494574,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.0772930458188057
+cascade__s1_r60__no_rel,15,0.4698872785829307,0.5406378600823045,E27,screener+filter; XGB depth4 500 trees; no clock features; features per variant name,2026-12-21,0.0772930458188057

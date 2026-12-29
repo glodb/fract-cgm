@@ -1,0 +1,139 @@
+--- firmware/main/main.cc	2026-12-22 14:16:39.783859724 +0500
++++ firmware_escalation/main/main.cc	2026-12-23 19:10:35.144098203 +0500
+@@ -18,6 +18,11 @@
+ #include "freertos/task.h"
+ #include "freertos/semphr.h"
+ #include "esp_cpu.h"
++#include "escalate.h"
++#include "esc_params.h"
++#ifndef S1_ESC
++#define S1_ESC 1   // escalation step on (default); -D S1_ESC=0 compiles it out (control build = the old firmware)
++#endif
+ extern "C" uint32_t s1_fc_cycles;
+ extern const uint8_t gold_start[] asm("_binary_golden_raw_bin_start");
+ #define S1_QTHR (-19)   // smallest int8 output whose dequantised logit >= logit(0.30357) (results/device/e20_export.json)
+@@ -31,7 +36,7 @@
+ 
+ // ---- Step 5 benchmark: golden readings from flash (embedded binary), no serial I/O inside the timed region.
+ struct BenchArgs { tflite::MicroInterpreter* ip; int pass; SemaphoreHandle_t done; };
+-static uint32_t b_tick[2600], b_fc[2600], b_inv[2600], b_us[2600];
++static uint32_t b_tick[2600], b_fc[2600], b_inv[2600], b_us[2600], b_esc[2600]; static uint8_t b_sent[2600]; static uint8_t esc_pay[ESC_MAXLEN];
+ static void bench_task(void* arg) {
+   BenchArgs* A = (BenchArgs*)arg; TfLiteTensor* in = A->ip->input(0); char ln[96]; auto emit = [&](int len) { uart_write_bytes(UART_NUM_0, ln, len); };
+   const uint8_t* p = gold_start; uint32_t ns; memcpy(&ns, p, 4); p += 4;
+@@ -40,7 +45,7 @@
+   { s1_state W; s1_out O; s1_init(&W, (int)sstep[0]); for (int r = 0; r < 20; r++) { int32_t t; float g; memcpy(&t, sp[0] + 8 * r, 4); memcpy(&g, sp[0] + 8 * r + 4, 4); s1_tick(&W, t, g, &O, in->params.scale, (int)in->params.zero_point); for (int i = 0; i < S1_NIN; i++) in->data.int8[i] = O.q[i]; A->ip->Invoke(); } }   // 20 warm-up windows, not recorded
+   emit(snprintf(ln, sizeof ln, "BI pass=%d cpu_hz=%d series=%u\n", A->pass, esp_clk_cpu_freq(), (unsigned)ns));
+   for (uint32_t k = 0; k < ns; k++) {
+-    s1_state S; s1_out O; s1_init(&S, (int)sstep[k]);
++    s1_state S; s1_out O; s1_init(&S, (int)sstep[k]); esc_state EB; esc_init(&EB, (int)sstep[k]);
+     for (uint32_t r = 0; r < sn[k]; r++) {
+       int32_t t; float g; memcpy(&t, sp[k] + 8 * r, 4); memcpy(&g, sp[k] + 8 * r + 4, 4);   // fetch from flash before the timer starts
+       s1_fc_cycles = 0; int64_t u0 = esp_timer_get_time(); uint32_t c0 = esp_cpu_get_cycle_count();
+@@ -48,10 +53,14 @@
+       uint32_t c1 = esp_cpu_get_cycle_count();
+       for (int i = 0; i < S1_NIN; i++) in->data.int8[i] = O.q[i];
+       A->ip->Invoke();
+-      uint32_t c2 = esp_cpu_get_cycle_count(); int64_t u1 = esp_timer_get_time();
+-      b_tick[r] = c1 - c0; b_fc[r] = s1_fc_cycles; b_inv[r] = c2 - c1; b_us[r] = (uint32_t)(u1 - u0);
++      uint32_t c2 = esp_cpu_get_cycle_count(); int pl = 0;
++#if S1_ESC
++      { int8_t qo = A->ip->output(0)->data.int8[0]; uint8_t fl = (uint8_t)((O.raw[0] > 0.5f) | ((O.raw[1] > 0.5f) << 1) | ((O.raw[2] > 0.5f) << 2) | ((O.raw[3] > 0.5f) << 3)); pl = esc_tick(&EB, t, g, qo, fl, esc_pay); }
++#endif
++      uint32_t c3 = esp_cpu_get_cycle_count(); int64_t u1 = esp_timer_get_time();
++      b_tick[r] = c1 - c0; b_fc[r] = s1_fc_cycles; b_inv[r] = c2 - c1; b_us[r] = (uint32_t)(u1 - u0); b_esc[r] = c3 - c2; b_sent[r] = pl ? 1 : 0;
+     }
+-    for (uint32_t r = 0; r < sn[k]; r++) emit(snprintf(ln, sizeof ln, "b %d %u %u %u %u %u %u %u\n", A->pass, (unsigned)k, (unsigned)sstep[k], (unsigned)r, (unsigned)b_tick[r], (unsigned)b_fc[r], (unsigned)b_inv[r], (unsigned)b_us[r]));
++    for (uint32_t r = 0; r < sn[k]; r++) emit(snprintf(ln, sizeof ln, "b %d %u %u %u %u %u %u %u %u %u\n", A->pass, (unsigned)k, (unsigned)sstep[k], (unsigned)r, (unsigned)b_tick[r], (unsigned)b_fc[r], (unsigned)b_inv[r], (unsigned)b_us[r], (unsigned)b_esc[r], (unsigned)b_sent[r]));
+   }
+   emit(snprintf(ln, sizeof ln, "BH bench_task_stack_high_water_free_bytes=%u\n", (unsigned)uxTaskGetStackHighWaterMark(NULL) * (unsigned)sizeof(StackType_t)));
+   emit(snprintf(ln, sizeof ln, "BD %d\n", A->pass)); uart_wait_tx_done(UART_NUM_0, 2000); xSemaphoreGive(A->done); vTaskDelete(NULL);
+@@ -74,7 +83,7 @@
+   TfLiteStatus st = interp.Invoke(); int8_t q0 = out->data.int8[0];
+   printf("invoke_status=%d out_int8=%d\nREPLAY_READY (line protocol on UART0 (the COM bridge, /dev/ttyACM0), 115200 baud: P, S <step>, R <k> <r> <t_min> <g>, M <k> <r> q0..q26)\n", (int)st, q0);
+   fflush(stdout); uart_wait_tx_done(UART_NUM_0, 1000); uart_driver_install(UART_NUM_0, 4096, 4096, 0, NULL, 0);
+-  static char line[400], rep[512]; int n = 0; s1_state S; s1_init(&S, 5); s1_out O;
++  static char line[400], rep[512], wrep[420]; static uint8_t pay[ESC_MAXLEN]; static uint32_t tot_sent = 0, tot_bytes = 0, tot_scored = 0; int n = 0; s1_state S; s1_init(&S, 5); s1_out O; static esc_state E; esc_init(&E, 5);
+   auto reply = [&](int len) { uart_write_bytes(UART_NUM_0, rep, len); };
+   auto run_model = [&](const int8_t* q) { for (int i = 0; i < S1_NIN; i++) in->data.int8[i] = q[i]; interp.Invoke(); return (int)out->data.int8[0]; };
+   for (;;) {
+@@ -83,7 +92,7 @@
+     if (c != '\n') { if (n < (int)sizeof(line) - 1) line[n++] = (char)c; continue; }
+     line[n] = 0; n = 0; char* p = line;
+     if (line[0] == 'P') { reply(snprintf(rep, sizeof rep, "PONG\n")); }
+-    else if (line[0] == 'S') { s1_init(&S, atoi(p + 1)); reply(snprintf(rep, sizeof rep, "OK %d\n", S.step)); }
++    else if (line[0] == 'S') { s1_init(&S, atoi(p + 1)); esc_init(&E, S.step); reply(snprintf(rep, sizeof rep, "OK %d\n", S.step)); }
+     else if (line[0] == 'R') {
+       char* e; long k = strtol(p + 1, &e, 10); long r = strtol(e, &e, 10); long t = strtol(e, &e, 10); float g = strtof(e, &e);
+       s1_tick(&S, (int32_t)t, g, &O, in->params.scale, (int)in->params.zero_point);
+@@ -91,6 +100,17 @@
+       for (int i = 0; i < S1_NIN; i++) len += snprintf(rep + len, sizeof rep - len, " %d", O.q[i]);
+       len += snprintf(rep + len, sizeof rep - len, " %d %d %d %d\n", qo, (int)O.timeout_alarm, (int)(O.raw[0] > 0.5f) | ((int)(O.raw[1] > 0.5f) << 1) | ((int)(O.raw[2] > 0.5f) << 2) | ((int)(O.raw[3] > 0.5f) << 3), qo >= S1_QTHR);
+       reply(len);
++#if S1_ESC
++      { uint8_t fl = (uint8_t)((O.raw[0] > 0.5f) | ((O.raw[1] > 0.5f) << 1) | ((O.raw[2] > 0.5f) << 2) | ((O.raw[3] > 0.5f) << 3));
++        if (!(g != g)) tot_scored++;
++        int pl = esc_tick(&E, (int32_t)t, g, (int8_t)qo, fl, pay);
++        if (pl) {   // USB test link: one text line per sent window, payload as hex + CRC-32 of the payload bytes (framing, hex and CRC are NOT payload bytes)
++          int w = snprintf(wrep, sizeof wrep, "W %ld %ld %d ", k, r, pl);
++          for (int i = 0; i < pl; i++) w += snprintf(wrep + w, sizeof wrep - w, "%02x", pay[i]);
++          w += snprintf(wrep + w, sizeof wrep - w, " %08x\n", (unsigned)esc_crc32(pay, pl)); uart_write_bytes(UART_NUM_0, wrep, w); tot_sent++; tot_bytes += pl; } }
++#endif
++    } else if (line[0] == 'Q') {
++      reply(snprintf(rep, sizeof rep, "Q scored=%u sent=%u bytes=%u qthr=%d\n", (unsigned)tot_scored, (unsigned)tot_sent, (unsigned)tot_bytes, (int)ESC_QTHR)); tot_sent = tot_bytes = tot_scored = 0;
+     } else if (line[0] == 'H') {
+       reply(snprintf(rep, sizeof rep, "H free_internal=%u min_free_internal=%u largest_block=%u arena_used=%u arena_reserved=%d main_task_stack_high_water_free_bytes=%u psram_total=%u\n", (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL), (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL), (unsigned)interp.arena_used_bytes(), kArena, (unsigned)uxTaskGetStackHighWaterMark(NULL) * (unsigned)sizeof(StackType_t), (unsigned)heap_caps_get_total_size(MALLOC_CAP_SPIRAM)));
+     } else if (line[0] == 'B') {
+--- firmware/main/main_stage1.cc	2026-12-22 14:16:39.784230842 +0500
++++ firmware_escalation/main/main_stage1.cc	2026-12-23 19:10:35.144339547 +0500
+@@ -6,6 +6,11 @@
+ #include "tensorflow/lite/micro/micro_mutable_op_resolver.h"
+ #include "model_data.h"
+ #include "features.h"
++#include "escalate.h"
++#include "esc_params.h"
++#ifndef S1_ESC
++#define S1_ESC 1
++#endif
+ #ifndef S1_ARENA
+ #define S1_ARENA 16384   // as shipped for Steps 2-6; override with cmake -D S1_ARENA=N
+ #endif
+@@ -15,10 +20,17 @@
+   const tflite::Model* m = tflite::GetModel(stage1_cutoff_int8_tflite);
+   tflite::MicroMutableOpResolver<1> r; r.AddFullyConnected();
+   static tflite::MicroInterpreter interp(m, r, arena, kArena); interp.AllocateTensors();
+-  TfLiteTensor* in = interp.input(0); static s1_state S; static s1_out O; s1_init(&S, 5); int32_t t = 0;
++  TfLiteTensor* in = interp.input(0); TfLiteTensor* out = interp.output(0); static s1_state S; static s1_out O; s1_init(&S, 5); int32_t t = 0;
++#if S1_ESC
++  static esc_state E; static uint8_t pay[ESC_MAXLEN]; static volatile uint32_t sink; esc_init(&E, 5);   // sink: keeps the payload from being optimised away; a real build hands it to the radio
++#endif
+   for (;;) {
+     s1_tick(&S, t, 100.0f + (float)((t / 5) % 7), &O, in->params.scale, (int)in->params.zero_point); t += 5;
+     for (int i = 0; i < S1_NIN; i++) in->data.int8[i] = O.q[i];
+-    interp.Invoke(); vTaskDelay(pdMS_TO_TICKS(1000));
++    interp.Invoke();
++#if S1_ESC
++    { uint8_t fl = (uint8_t)((O.raw[0] > 0.5f) | ((O.raw[1] > 0.5f) << 1) | ((O.raw[2] > 0.5f) << 2) | ((O.raw[3] > 0.5f) << 3)); int pl = esc_tick(&E, t - 5, 100.0f + (float)(((t - 5) / 5) % 7), out->data.int8[0], fl, pay); if (pl) sink += pay[pl - 1] + pl; }
++#endif
++    vTaskDelay(pdMS_TO_TICKS(1000));
+   }
+ }
+--- firmware/main/CMakeLists.txt	2026-12-22 14:16:39.784230842 +0500
++++ firmware_escalation/main/CMakeLists.txt	2026-12-23 19:10:35.144439562 +0500
+@@ -3,11 +3,14 @@
+ if(S1_VARIANT STREQUAL "baseline")
+   idf_component_register(SRCS "main_baseline.c" INCLUDE_DIRS ".")
+ elseif(S1_VARIANT STREQUAL "stage1")
+-  idf_component_register(SRCS "main_stage1.cc" "features.c" INCLUDE_DIRS "." REQUIRES esp_timer)
++  idf_component_register(SRCS "main_stage1.cc" "features.c" "escalate.c" INCLUDE_DIRS "." REQUIRES esp_timer)
+ else()
+-  idf_component_register(SRCS "main.cc" "features.c" INCLUDE_DIRS "." REQUIRES esp_driver_uart esp_timer esp_system esp_psram mbedtls EMBED_FILES "../data/golden_raw.bin")
++  idf_component_register(SRCS "main.cc" "features.c" "escalate.c" INCLUDE_DIRS "." REQUIRES esp_driver_uart esp_timer esp_system esp_psram mbedtls EMBED_FILES "../data/golden_raw.bin")
+   target_compile_definitions(${COMPONENT_LIB} PRIVATE S1_TIMING)
+ endif()
++if(DEFINED S1_ESC)
++  target_compile_definitions(${COMPONENT_LIB} PRIVATE S1_ESC=${S1_ESC})
++endif()
+ if(DEFINED S1_ARENA)
+   target_compile_definitions(${COMPONENT_LIB} PRIVATE S1_ARENA=${S1_ARENA})
+ endif()

@@ -1,0 +1,21 @@
+== boot banner (full test firmware, 240 MHz)
+=== FRACT stage1 step2 ===
+chip model=9 revision=2 cores=2
+cpu_hz=240000000
+idf=v5.4
+model_bytes=4880
+model_sha256=71c2e5a68f1cbe9f226415feea1301bdb3f48cc1eaf9079eb43b8dad85c91d87
+arena_reserved=16384 (internal RAM)
+free_internal_heap=325572
+heap_after_interpreter_setup: free_internal=325572 min_free_internal=325432 largest_block=262144 psram_free=0
+input n=27 scale=0.0470588 zp=-1 | output scale=0.05040757 zp=-3 | arena_used=1164
+invoke_status=0 out_int8=-53
+REPLAY_READY (line protocol on UART0 (the COM bridge, /dev/ttyACM0), 115200 baud: P, S <step>, R <k> <r> <t_min> <g>, M <k> <r> q0..q26)
+E (360) uart: uart_wait_tx_done(1332): uart driver error
+
+== H before the golden run
+H free_internal=315676 min_free_internal=315676 largest_block=253952 arena_used=1164 arena_reserved=16384 main_task_stack_high_water_free_bytes=4984 psram_total=0
+== during/after one full golden pass (bench task)
+BH bench_task_stack_high_water_free_bytes=12748
+== H after the golden run
+H free_internal=315676 min_free_internal=298852 largest_block=253952 arena_used=1164 arena_reserved=16384 main_task_stack_high_water_free_bytes=4984 psram_total=0

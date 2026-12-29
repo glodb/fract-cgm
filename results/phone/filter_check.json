@@ -1,0 +1,34 @@
+{
+ "THR_S_recomputed": 0.08461980133373292,
+ "THR_S_stored": 0.08461980133373292,
+ "THR_S_equal": true,
+ "filt_recall_recomputed": 0.5569412536921562,
+ "filt_recall_stored": 0.5569412536921562,
+ "sha256_retrained": "8baab547d38b7e7810ea3311975966ced3ce5e2df60fce43eb3e83f0264b2d6f",
+ "sha256_V2": "8baab547d38b7e7810ea3311975966ced3ce5e2df60fce43eb3e83f0264b2d6f",
+ "file_hash_equal": true,
+ "trees_identical": true,
+ "n_dev1_screened_rows": 13468,
+ "dev1_score_max_abs_diff": 0.0,
+ "dev1_scores_identical": true,
+ "thresholds_stored": {
+  "0.1": 0.6139080230134436,
+  "0.2": 0.4128499321290576,
+  "0.3": 0.3514624125408593,
+  "0.5": 0.24611495964878177
+ },
+ "thresholds_retrained": {
+  "0.1": 0.6139080230134436,
+  "0.2": 0.4128499321290576,
+  "0.3": 0.3514624125408593,
+  "0.5": 0.24611495964878177
+ },
+ "thresholds_V2": {
+  "0.1": 0.6139080230134436,
+  "0.2": 0.4128499321290576,
+  "0.3": 0.3514624125408593,
+  "0.5": 0.24611495964878177
+ },
+ "retrained_matches_stored": true,
+ "V2_matches_stored": true
+}

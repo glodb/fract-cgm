@@ -1,0 +1,28 @@
+q_thr (converted float threshold) -19 q_own (int8 val-chosen) -25
+seed 1 decision flips float->int8: 82 of 314171
+seed 2 decision flips float->int8: 84 of 314033
+seed 3 decision flips float->int8: 116 of 314249
+seed 4 decision flips float->int8: 122 of 314303
+seed 5 decision flips float->int8: 98 of 314007
+seed 6 decision flips float->int8: 116 of 314141
+seed 7 decision flips float->int8: 107 of 314067
+seed 8 decision flips float->int8: 110 of 313591
+seed 9 decision flips float->int8: 114 of 314124
+seed 10 decision flips float->int8: 91 of 314136
+split model    ece  brier  auroc
+  val float 0.0943 0.1234 0.5699
+  val  int8 0.0949 0.1235 0.5698
+ test float 0.0822 0.1124 0.5642
+ test  int8 0.0829 0.1125 0.5642
+                recall  fa_per_day
+model     rate                    
+float     5      0.325       0.414
+          15     0.388       0.532
+          all    0.334       0.432
+int8_conv 5      0.326       0.411
+          15     0.386       0.530
+          all    0.334       0.428
+int8_own  5      0.354       0.564
+          15     0.464       0.747
+          all    0.370       0.591
+max |p_int8 - p_float| over test rows: 0.0535338893532753 mean: 0.0011515163350850344 | total decision flips: 1040 of 3140822

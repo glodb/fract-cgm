@@ -1,0 +1,10 @@
+set,reason,rows,persons,days
+dev1,day with <70% usable insulin,112,8,112
+dev1,no usable day: person dropped,8,8,0
+dev3,day with <70% usable insulin,181,16,181
+dev3,no usable day: person dropped,12,12,0
+train,15-min series (E32 is 5-min only),4,4,56
+train,day with <70% usable insulin,778,65,778
+train,no usable day: person dropped,48,48,0
+val0,day with <70% usable insulin,159,14,159
+val0,no usable day: person dropped,10,10,0

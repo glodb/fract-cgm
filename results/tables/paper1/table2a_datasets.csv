@@ -1,0 +1,5 @@
+dataset,persons,patient_device_series,patient_days,readings,sampling_min,pct_missing,used_for,persons_used
+ShanghaiT1DM,12,12,151,14490,15,0.007,person groups,12
+ShanghaiT2DM,100,100,1091,104452,15,0.01,person groups,71
+CGMacros,45,90,823,154618,5/15,0.134,person groups (two CGMs per person),45
+MetaboNet,1818,1820,435667,120852650,5/15,3.227,all person groups (main source),631

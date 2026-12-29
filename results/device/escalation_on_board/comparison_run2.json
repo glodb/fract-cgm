@@ -1,0 +1,178 @@
+{
+ "rows_replayed": 9696,
+ "board_O_lines_missing": 0,
+ "stream_events": [],
+ "other_lines": 0,
+ "expected_windows_pc": 437,
+ "expected_bytes_pc": 52792,
+ "board_windows": 438,
+ "board_bytes": 52944,
+ "windows_in_both": 437,
+ "identical_payloads": 425,
+ "payload_differs": [
+  {
+   "golden_id": 0,
+   "row": 124,
+   "pc_int8": -48,
+   "board_int8": -49,
+   "fields_differing": [
+    "score"
+   ]
+  },
+  {
+   "golden_id": 0,
+   "row": 342,
+   "pc_int8": 7,
+   "board_int8": 6,
+   "fields_differing": [
+    "score"
+   ]
+  },
+  {
+   "golden_id": 1,
+   "row": 209,
+   "pc_int8": -49,
+   "board_int8": -50,
+   "fields_differing": [
+    "score"
+   ]
+  },
+  {
+   "golden_id": 2,
+   "row": 2448,
+   "pc_int8": -38,
+   "board_int8": -39,
+   "fields_differing": [
+    "score"
+   ]
+  },
+  {
+   "golden_id": 2,
+   "row": 2511,
+   "pc_int8": -45,
+   "board_int8": -46,
+   "fields_differing": [
+    "score"
+   ]
+  },
+  {
+   "golden_id": 2,
+   "row": 2544,
+   "pc_int8": -38,
+   "board_int8": -37,
+   "fields_differing": [
+    "score"
+   ]
+  },
+  {
+   "golden_id": 3,
+   "row": 1276,
+   "pc_int8": -49,
+   "board_int8": -48,
+   "fields_differing": [
+    "score"
+   ]
+  },
+  {
+   "golden_id": 3,
+   "row": 1294,
+   "pc_int8": -48,
+   "board_int8": -49,
+   "fields_differing": [
+    "score"
+   ]
+  },
+  {
+   "golden_id": 4,
+   "row": 109,
+   "pc_int8": -48,
+   "board_int8": -49,
+   "fields_differing": [
+    "score"
+   ]
+  },
+  {
+   "golden_id": 4,
+   "row": 345,
+   "pc_int8": -23,
+   "board_int8": -24,
+   "fields_differing": [
+    "score"
+   ]
+  },
+  {
+   "golden_id": 4,
+   "row": 775,
+   "pc_int8": -25,
+   "board_int8": -26,
+   "fields_differing": [
+    "score"
+   ]
+  },
+  {
+   "golden_id": 4,
+   "row": 836,
+   "pc_int8": -40,
+   "board_int8": -41,
+   "fields_differing": [
+    "score"
+   ]
+  }
+ ],
+ "missed_by_board": [],
+ "extra_from_board": [
+  {
+   "golden_id": 2,
+   "row": 2393,
+   "pc_int8": -51,
+   "board_int8": -50,
+   "payload_bytes": 152
+  }
+ ],
+ "damaged_messages": [],
+ "duplicate_messages": [],
+ "lost_vs_board_own_decision": [],
+ "message_without_board_decision": [],
+ "per_series": {
+  "0": {
+   "step": 5,
+   "pc_windows": 104,
+   "board_windows": 104,
+   "pc_bytes": 15808,
+   "board_bytes": 15808,
+   "board_counter": "Q scored=2580 sent=104 bytes=15808 qthr=-50"
+  },
+  "1": {
+   "step": 15,
+   "pc_windows": 38,
+   "board_windows": 38,
+   "pc_bytes": 2128,
+   "board_bytes": 2128,
+   "board_counter": "Q scored=864 sent=38 bytes=2128 qthr=-50"
+  },
+  "2": {
+   "step": 5,
+   "pc_windows": 113,
+   "board_windows": 114,
+   "pc_bytes": 17176,
+   "board_bytes": 17328,
+   "board_counter": "Q scored=2580 sent=114 bytes=17328 qthr=-50"
+  },
+  "3": {
+   "step": 5,
+   "pc_windows": 78,
+   "board_windows": 78,
+   "pc_bytes": 11856,
+   "board_bytes": 11856,
+   "board_counter": "Q scored=2589 sent=78 bytes=11856 qthr=-50"
+  },
+  "4": {
+   "step": 15,
+   "pc_windows": 104,
+   "board_windows": 104,
+   "pc_bytes": 5824,
+   "board_bytes": 5824,
+   "board_counter": "Q scored=1044 sent=104 bytes=5824 qthr=-50"
+  }
+ }
+}

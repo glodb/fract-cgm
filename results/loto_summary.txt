@@ -1,0 +1,144 @@
+
+== 5 min, 0.3 FA/day: recall on the held-out type ==
+               heldout                        part  n_events        leave-out        all-types                diff       rules-only
+                  bias                    held_out       583 0.03 [0.02,0.04] 0.05 [0.03,0.07] -0.02 [-0.03,-0.00] 0.59 [0.54,0.63]
+                  ramp                    held_out       639 0.03 [0.02,0.05] 0.01 [0.00,0.03] +0.02 [+0.01,+0.03] 0.24 [0.21,0.29]
+                replay                    held_out       509 0.22 [0.18,0.25] 0.19 [0.16,0.23] +0.02 [-0.01,+0.05] 0.74 [0.70,0.78]
+                 delay                    held_out       551 0.11 [0.09,0.14] 0.07 [0.05,0.10] +0.04 [+0.02,+0.06] 0.40 [0.35,0.45]
+         stealthy_meal                    held_out       588 0.02 [0.01,0.04] 0.01 [0.00,0.03] +0.01 [+0.00,+0.02] 0.23 [0.19,0.28]
+          hypo_masking                    held_out       524 0.50 [0.46,0.54] 0.50 [0.46,0.54] +0.00 [-0.02,+0.01] 0.59 [0.55,0.63]
+          hypo_masking       held_out:hypo_masking       255 0.02 [0.00,0.03] 0.01 [0.00,0.02] +0.01 [+0.00,+0.02] 0.18 [0.13,0.23]
+          hypo_masking held_out:hypo_masking_naive       269 0.96 [0.93,0.99] 0.97 [0.94,0.99] -0.01 [-0.04,+0.01] 0.98 [0.96,1.00]
+hypo_masking_real_only                    held_out       255 0.02 [0.00,0.04] 0.01 [0.00,0.02] +0.01 [+0.00,+0.02] 0.18 [0.13,0.23]
+                  pisa                    held_out       518 0.07 [0.05,0.10] 0.04 [0.03,0.06] +0.03 [+0.02,+0.05] 0.51 [0.47,0.55]
+                frozen                    held_out       577 0.76 [0.72,0.80] 0.97 [0.95,0.98] -0.21 [-0.25,-0.17] 0.99 [0.98,1.00]
+           noise_spike                    held_out       594 0.53 [0.48,0.58] 0.53 [0.49,0.58] +0.00 [-0.03,+0.03] 0.93 [0.91,0.95]
+               heldout          group               lo  recall_alltypes      d
+                  bias ALL_ex_dropout 0.23 [0.22,0.25]         0.251832 -0.018
+                  bias     FA_per_day 0.13 [0.06,0.26]         0.188879 -0.055
+                  ramp ALL_ex_dropout 0.33 [0.31,0.34]         0.251832 +0.076
+                  ramp     FA_per_day 0.30 [0.15,0.57]         0.188879 +0.115
+                replay ALL_ex_dropout 0.25 [0.23,0.26]         0.251832 -0.003
+                replay     FA_per_day 0.13 [0.04,0.29]         0.188879 -0.057
+                 delay ALL_ex_dropout 0.31 [0.30,0.33]         0.251832 +0.061
+                 delay     FA_per_day 0.33 [0.19,0.58]         0.188879 +0.141
+         stealthy_meal ALL_ex_dropout 0.31 [0.30,0.33]         0.251832 +0.060
+         stealthy_meal     FA_per_day 0.33 [0.18,0.58]         0.188879 +0.137
+          hypo_masking ALL_ex_dropout 0.34 [0.32,0.35]         0.251832 +0.086
+          hypo_masking     FA_per_day 0.36 [0.19,0.64]         0.188879 +0.168
+hypo_masking_real_only ALL_ex_dropout 0.32 [0.31,0.34]         0.251832 +0.070
+hypo_masking_real_only     FA_per_day 0.36 [0.20,0.64]         0.188879 +0.175
+                  pisa ALL_ex_dropout 0.32 [0.31,0.34]         0.251832 +0.073
+                  pisa     FA_per_day 0.31 [0.16,0.57]         0.188879 +0.119
+                frozen ALL_ex_dropout 0.33 [0.32,0.35]         0.251832 +0.082
+                frozen     FA_per_day 0.34 [0.18,0.66]         0.188879 +0.155
+           noise_spike ALL_ex_dropout 0.31 [0.30,0.33]         0.251832 +0.060
+           noise_spike     FA_per_day 0.32 [0.21,0.50]         0.188879 +0.130
+
+== 5 min, 0.5 FA/day: recall on the held-out type ==
+               heldout                        part  n_events        leave-out        all-types                diff       rules-only
+                  bias                    held_out       583 0.23 [0.19,0.27] 0.23 [0.20,0.28] -0.01 [-0.03,+0.02] 0.59 [0.54,0.63]
+                  ramp                    held_out       639 0.05 [0.03,0.07] 0.04 [0.03,0.06] +0.00 [-0.01,+0.02] 0.24 [0.21,0.29]
+                replay                    held_out       509 0.49 [0.44,0.54] 0.48 [0.43,0.52] +0.02 [-0.02,+0.05] 0.74 [0.70,0.78]
+                 delay                    held_out       551 0.17 [0.14,0.21] 0.15 [0.11,0.19] +0.02 [+0.00,+0.04] 0.40 [0.35,0.45]
+         stealthy_meal                    held_out       588 0.05 [0.02,0.07] 0.02 [0.01,0.05] +0.02 [+0.01,+0.04] 0.23 [0.19,0.28]
+          hypo_masking                    held_out       524 0.51 [0.47,0.55] 0.52 [0.48,0.56] -0.00 [-0.02,+0.01] 0.59 [0.55,0.63]
+          hypo_masking       held_out:hypo_masking       255 0.03 [0.01,0.05] 0.02 [0.00,0.03] +0.01 [-0.00,+0.03] 0.18 [0.13,0.23]
+          hypo_masking held_out:hypo_masking_naive       269 0.97 [0.95,0.99] 0.99 [0.98,1.00] -0.02 [-0.04,-0.00] 0.98 [0.96,1.00]
+hypo_masking_real_only                    held_out       255 0.04 [0.02,0.07] 0.02 [0.00,0.03] +0.02 [+0.00,+0.05] 0.18 [0.13,0.23]
+                  pisa                    held_out       518 0.11 [0.09,0.14] 0.10 [0.07,0.12] +0.02 [+0.00,+0.03] 0.51 [0.47,0.55]
+                frozen                    held_out       577 0.80 [0.76,0.84] 0.98 [0.97,0.99] -0.18 [-0.21,-0.14] 0.99 [0.98,1.00]
+           noise_spike                    held_out       594 0.53 [0.48,0.58] 0.66 [0.62,0.70] -0.13 [-0.16,-0.10] 0.93 [0.91,0.95]
+               heldout          group               lo  recall_alltypes      d
+                  bias ALL_ex_dropout 0.34 [0.32,0.36]         0.336215 +0.003
+                  bias     FA_per_day 0.42 [0.24,0.72]         0.406075 +0.011
+                  ramp ALL_ex_dropout 0.38 [0.37,0.40]         0.336215 +0.046
+                  ramp     FA_per_day 0.51 [0.31,0.85]         0.406075 +0.102
+                replay ALL_ex_dropout 0.35 [0.34,0.37]         0.336215 +0.017
+                replay     FA_per_day 0.42 [0.25,0.73]         0.406075 +0.016
+                 delay ALL_ex_dropout 0.37 [0.35,0.39]         0.336215 +0.035
+                 delay     FA_per_day 0.54 [0.36,0.87]         0.406075 +0.138
+         stealthy_meal ALL_ex_dropout 0.36 [0.35,0.38]         0.336215 +0.026
+         stealthy_meal     FA_per_day 0.48 [0.30,0.80]         0.406075 +0.076
+          hypo_masking ALL_ex_dropout 0.39 [0.37,0.40]         0.336215 +0.050
+          hypo_masking     FA_per_day 0.53 [0.34,0.87]         0.406075 +0.126
+hypo_masking_real_only ALL_ex_dropout 0.38 [0.37,0.40]         0.336215 +0.047
+hypo_masking_real_only     FA_per_day 0.55 [0.36,0.89]         0.406075 +0.146
+                  pisa ALL_ex_dropout 0.37 [0.36,0.39]         0.336215 +0.037
+                  pisa     FA_per_day 0.50 [0.32,0.83]         0.406075 +0.099
+                frozen ALL_ex_dropout 0.38 [0.36,0.40]         0.336215 +0.043
+                frozen     FA_per_day 0.50 [0.30,0.87]         0.406075 +0.097
+           noise_spike ALL_ex_dropout 0.31 [0.30,0.33]         0.336215 -0.024
+           noise_spike     FA_per_day 0.32 [0.21,0.50]         0.406075 -0.087
+
+== 15 min, 0.3 FA/day: recall on the held-out type ==
+               heldout                        part  n_events        leave-out        all-types                diff       rules-only
+                  bias                    held_out        93 0.04 [0.00,0.11] 0.13 [0.06,0.20] -0.09 [-0.14,-0.03] 0.44 [0.34,0.53]
+                  ramp                    held_out       112 0.04 [0.02,0.07] 0.02 [0.00,0.04] +0.03 [+0.00,+0.05] 0.34 [0.26,0.43]
+                replay                    held_out       108 0.04 [0.00,0.08] 0.19 [0.12,0.27] -0.16 [-0.25,-0.08] 0.63 [0.55,0.72]
+                 delay                    held_out       103 0.17 [0.10,0.24] 0.08 [0.03,0.12] +0.10 [+0.04,+0.17] 0.52 [0.44,0.61]
+         stealthy_meal                    held_out        89 0.04 [0.01,0.09] 0.02 [0.00,0.05] +0.02 [+0.00,+0.05] 0.28 [0.19,0.38]
+          hypo_masking                    held_out        55 0.51 [0.39,0.68] 0.53 [0.40,0.70] -0.02 [-0.10,+0.05] 0.69 [0.57,0.85]
+          hypo_masking       held_out:hypo_masking        27 0.07 [0.00,0.20] 0.07 [0.00,0.20] +0.00 [+0.00,+0.00] 0.37 [0.18,0.60]
+          hypo_masking held_out:hypo_masking_naive        28 0.93 [0.80,1.00] 0.96 [0.87,1.00] -0.04 [-0.18,+0.09] 1.00 [1.00,1.00]
+hypo_masking_real_only                    held_out        27 0.07 [0.00,0.20] 0.07 [0.00,0.20] +0.00 [+0.00,+0.00] 0.37 [0.18,0.60]
+                  pisa                    held_out       107 0.37 [0.31,0.45] 0.14 [0.08,0.21] +0.23 [+0.16,+0.31] 0.50 [0.42,0.60]
+                frozen                    held_out       105 0.56 [0.45,0.67] 0.79 [0.72,0.86] -0.23 [-0.35,-0.11] 1.00 [1.00,1.00]
+           noise_spike                    held_out       107 0.41 [0.30,0.54] 0.43 [0.31,0.52] -0.02 [-0.17,+0.15] 0.60 [0.53,0.65]
+               heldout          group               lo  recall_alltypes      d
+                  bias ALL_ex_dropout 0.17 [0.15,0.19]         0.234727 -0.063
+                  bias     FA_per_day 0.21 [0.10,0.37]         0.221390 -0.013
+                  ramp ALL_ex_dropout 0.36 [0.32,0.39]         0.234727 +0.123
+                  ramp     FA_per_day 0.39 [0.23,0.59]         0.221390 +0.167
+                replay ALL_ex_dropout 0.15 [0.13,0.17]         0.234727 -0.088
+                replay     FA_per_day 0.10 [0.04,0.17]         0.221390 -0.125
+                 delay ALL_ex_dropout 0.35 [0.32,0.37]         0.234727 +0.111
+                 delay     FA_per_day 0.78 [0.21,1.77]         0.221390 +0.555
+         stealthy_meal ALL_ex_dropout 0.33 [0.30,0.36]         0.234727 +0.099
+         stealthy_meal     FA_per_day 0.68 [0.25,1.39]         0.221390 +0.458
+          hypo_masking ALL_ex_dropout 0.35 [0.32,0.37]         0.234727 +0.111
+          hypo_masking     FA_per_day 0.84 [0.25,1.88]         0.221390 +0.620
+hypo_masking_real_only ALL_ex_dropout 0.31 [0.28,0.34]         0.234727 +0.076
+hypo_masking_real_only     FA_per_day 0.46 [0.19,0.86]         0.221390 +0.236
+                  pisa ALL_ex_dropout 0.36 [0.33,0.39]         0.234727 +0.122
+                  pisa     FA_per_day 0.70 [0.24,1.49]         0.221390 +0.481
+                frozen ALL_ex_dropout 0.37 [0.34,0.40]         0.234727 +0.134
+                frozen     FA_per_day 0.91 [0.25,2.09]         0.221390 +0.693
+           noise_spike ALL_ex_dropout 0.35 [0.32,0.39]         0.234727 +0.117
+           noise_spike     FA_per_day 0.94 [0.27,2.09]         0.221390 +0.718
+
+== 15 min, 0.5 FA/day: recall on the held-out type ==
+               heldout                        part  n_events        leave-out        all-types                diff       rules-only
+                  bias                    held_out        93 0.24 [0.18,0.30] 0.34 [0.26,0.43] -0.11 [-0.20,-0.02] 0.44 [0.34,0.53]
+                  ramp                    held_out       112 0.06 [0.03,0.10] 0.06 [0.02,0.12] +0.00 [-0.04,+0.04] 0.34 [0.26,0.43]
+                replay                    held_out       108 0.41 [0.33,0.49] 0.46 [0.35,0.60] -0.06 [-0.14,+0.01] 0.63 [0.55,0.72]
+                 delay                    held_out       103 0.24 [0.14,0.35] 0.17 [0.11,0.21] +0.08 [+0.00,+0.18] 0.52 [0.44,0.61]
+         stealthy_meal                    held_out        89 0.10 [0.05,0.17] 0.11 [0.05,0.18] -0.01 [-0.05,+0.02] 0.28 [0.19,0.38]
+          hypo_masking                    held_out        55 0.56 [0.44,0.75] 0.55 [0.43,0.73] +0.02 [+0.00,+0.07] 0.69 [0.57,0.85]
+          hypo_masking       held_out:hypo_masking        27 0.11 [0.00,0.29] 0.07 [0.00,0.20] +0.04 [+0.00,+0.16] 0.37 [0.18,0.60]
+          hypo_masking held_out:hypo_masking_naive        28 1.00 [1.00,1.00] 1.00 [1.00,1.00] +0.00 [+0.00,+0.00] 1.00 [1.00,1.00]
+hypo_masking_real_only                    held_out        27 0.11 [0.00,0.29] 0.07 [0.00,0.20] +0.04 [+0.00,+0.16] 0.37 [0.18,0.60]
+                  pisa                    held_out       107 0.54 [0.47,0.61] 0.36 [0.29,0.43] +0.18 [+0.10,+0.26] 0.50 [0.42,0.60]
+                frozen                    held_out       105 0.67 [0.58,0.76] 0.84 [0.77,0.91] -0.17 [-0.27,-0.06] 1.00 [1.00,1.00]
+           noise_spike                    held_out       107 0.41 [0.30,0.54] 0.68 [0.56,0.78] -0.27 [-0.37,-0.14] 0.60 [0.53,0.65]
+               heldout          group               lo  recall_alltypes      d
+                  bias ALL_ex_dropout 0.34 [0.31,0.37]         0.374062 -0.036
+                  bias     FA_per_day 0.96 [0.26,2.17]         0.490374 +0.473
+                  ramp ALL_ex_dropout 0.43 [0.40,0.46]         0.374062 +0.055
+                  ramp     FA_per_day 0.56 [0.38,0.77]         0.490374 +0.069
+                replay ALL_ex_dropout 0.36 [0.34,0.39]         0.374062 -0.011
+                replay     FA_per_day 0.62 [0.27,1.19]         0.490374 +0.129
+                 delay ALL_ex_dropout 0.44 [0.41,0.47]         0.374062 +0.065
+                 delay     FA_per_day 1.10 [0.39,2.35]         0.490374 +0.611
+         stealthy_meal ALL_ex_dropout 0.41 [0.38,0.45]         0.374062 +0.039
+         stealthy_meal     FA_per_day 1.19 [0.39,2.54]         0.490374 +0.698
+          hypo_masking ALL_ex_dropout 0.46 [0.43,0.50]         0.374062 +0.090
+          hypo_masking     FA_per_day 1.30 [0.49,2.71]         0.490374 +0.811
+hypo_masking_real_only ALL_ex_dropout 0.39 [0.36,0.43]         0.374062 +0.019
+hypo_masking_real_only     FA_per_day 1.03 [0.29,2.27]         0.490374 +0.542
+                  pisa ALL_ex_dropout 0.48 [0.45,0.51]         0.374062 +0.107
+                  pisa     FA_per_day 1.12 [0.42,2.29]         0.490374 +0.627
+                frozen ALL_ex_dropout 0.44 [0.41,0.48]         0.374062 +0.068
+                frozen     FA_per_day 1.25 [0.39,2.69]         0.490374 +0.757
+           noise_spike ALL_ex_dropout 0.35 [0.32,0.39]         0.374062 -0.023
+           noise_spike     FA_per_day 0.94 [0.27,2.09]         0.490374 +0.449

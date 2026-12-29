@@ -1,0 +1,58 @@
+Executing action: size-components
+Running ninja in directory <repo>/firmware/build_stage1
+Executing "ninja all"...
+[1/4] cd <repo>/firmware/build_stage1/esp-idf/esptool_py && <home>/.espressif/python_env/idf5.4_py3.13_env/bin/python <home>/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app <repo>/firmware/build_stage1/partition_table/partition-table.bin <repo>/firmware/build_stage1/fract_stage1.bin
+fract_stage1.bin binary size 0x3d6e0 bytes. Smallest app partition is 0x100000 bytes. 0xc2920 bytes (76%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] cd <repo>/firmware/build_stage1/bootloader/esp-idf/esptool_py && <home>/.espressif/python_env/idf5.4_py3.13_env/bin/python <home>/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 <repo>/firmware/build_stage1/bootloader/bootloader.bin
+Bootloader binary size 0x5210 bytes. 0x2df0 bytes (36%) free.
+[3/4] No install step for 'bootloader'
+[4/4] Completed 'bootloader'
+Running ninja in directory <repo>/firmware/build_stage1
+Executing "ninja size-components"...
+[0/1] cd <repo>/firmware/build_stage1 && /usr/bin/cmake -D "IDF_SIZE_TOOL=<home>/.espressif/python_env/idf5.4_py3.13_env/bin/python;-m;esp_idf_size" -D IDF_SIZE_MODE=--archives -D MAP_FILE=<repo>/firmware/build_stage1/fract_stage1.map -D OUTPUT_JSON= -P <home>/esp/esp-idf/tools/cmake/run_size_tool.cmake
+                                                                                   Per-archive contributions to ELF file                                                                                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━┳━━━━━━━┳━━━━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┓
+┃ Archive File                     ┃ Total Size ┃ IRAM ┃ .text ┃ .vectors ┃ DIRAM ┃  .bss ┃ .data ┃ .text ┃ Flash Code ┃ .text ┃ Flash Data ┃ .rodata ┃ .appdesc ┃ RTC FAST ┃ .rtc_reserved ┃ .force_fast ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━╇━━━━━━━╇━━━━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━┩
+│ libc.a                           │      46113 │    0 │     0 │        0 │   996 │   728 │   268 │     0 │      41724 │ 41724 │       3393 │    3393 │        0 │        0 │             0 │           0 │
+│ libesp_app_format.a              │      37183 │    0 │     0 │        0 │    10 │    10 │     0 │     0 │        358 │   358 │      36815 │   36559 │      256 │        0 │             0 │           0 │
+│ libmain.a                        │      28963 │    0 │     0 │        0 │ 17420 │ 17420 │     0 │     0 │       4115 │  4115 │       7428 │    7428 │        0 │        0 │             0 │           0 │
+│ libespressif__esp-tflite-micro.a │      25937 │    0 │     0 │        0 │     8 │     8 │     0 │     0 │      24601 │ 24601 │       1328 │    1328 │        0 │        0 │             0 │           0 │
+│ libesp_hw_support.a              │      22190 │ 1333 │  1333 │        0 │  4858 │    87 │   385 │  4386 │      15075 │ 15075 │        872 │     872 │        0 │       52 │            24 │          28 │
+│ libfreertos.a                    │      17932 │  844 │   844 │        0 │ 15680 │   757 │  3100 │ 11823 │        419 │   419 │        989 │     989 │        0 │        0 │             0 │           0 │
+│ libesp_system.a                  │      14640 │ 4370 │  4370 │        0 │  1052 │   301 │   480 │   271 │       8547 │  8547 │        671 │     671 │        0 │        0 │             0 │           0 │
+│ libspi_flash.a                   │      12469 │ 2274 │  2274 │        0 │  8623 │    24 │  1932 │  6667 │       1166 │  1166 │        406 │     406 │        0 │        0 │             0 │           0 │
+│ libhal.a                         │      11207 │  502 │   502 │        0 │  8973 │     4 │  2508 │  6461 │       1678 │  1678 │         54 │      54 │        0 │        0 │             0 │           0 │
+│ libheap.a                        │       9827 │ 1392 │  1392 │        0 │  4741 │     8 │     4 │  4729 │       2832 │  2832 │        862 │     862 │        0 │        0 │             0 │           0 │
+│ libesp_driver_uart.a             │       6435 │    0 │     0 │        0 │   228 │    32 │   196 │     0 │       5683 │  5683 │        524 │     524 │        0 │        0 │             0 │           0 │
+│ libespressif__esp-nn.a           │       5842 │    0 │     0 │        0 │    24 │    20 │     4 │     0 │       5813 │  5813 │          5 │       5 │        0 │        0 │             0 │           0 │
+│ libvfs.a                         │       3994 │    0 │     0 │        0 │   236 │    44 │   192 │     0 │       3615 │  3615 │        143 │     143 │        0 │        0 │             0 │           0 │
+│ libxtensa.a                      │       3688 │ 2028 │  1604 │      424 │  1513 │     0 │  1060 │   453 │         99 │    99 │         48 │      48 │        0 │        0 │             0 │           0 │
+│ libnewlib.a                      │       3426 │ 1174 │  1174 │        0 │   939 │   200 │   172 │   567 │       1202 │  1202 │        111 │     111 │        0 │        0 │             0 │           0 │
+│ libesp_mm.a                      │       2859 │  475 │   475 │        0 │   128 │    44 │    28 │    56 │       2090 │  2090 │        166 │     166 │        0 │        0 │             0 │           0 │
+│ libesp_driver_usb_serial_jtag.a  │       2078 │  103 │   103 │        0 │    73 │    17 │    56 │     0 │       1750 │  1750 │        152 │     152 │        0 │        0 │             0 │           0 │
+│ libsoc.a                         │       2020 │    0 │     0 │        0 │     0 │     0 │     0 │     0 │          0 │     0 │       2020 │    2020 │        0 │        0 │             0 │           0 │
+│ libesp_driver_gpio.a             │       1842 │    0 │     0 │        0 │    36 │     0 │    36 │     0 │       1529 │  1529 │        277 │     277 │        0 │        0 │             0 │           0 │
+│ libesp_common.a                  │       1805 │    0 │     0 │        0 │     0 │     0 │     0 │     0 │         47 │    47 │       1758 │    1758 │        0 │        0 │             0 │           0 │
+│ libesp_ringbuf.a                 │       1314 │   68 │    68 │        0 │  1104 │     0 │     0 │  1104 │          0 │     0 │        142 │     142 │        0 │        0 │             0 │           0 │
+│ liblog.a                         │       1109 │   16 │    16 │        0 │   530 │   272 │     8 │   250 │        539 │   539 │         24 │      24 │        0 │        0 │             0 │           0 │
+│ libesp_partition.a               │       1012 │    0 │     0 │        0 │     8 │     8 │     0 │     0 │        967 │   967 │         37 │      37 │        0 │        0 │             0 │           0 │
+│ libbootloader_support.a          │        984 │  910 │   910 │        0 │     0 │     0 │     0 │     0 │         34 │    34 │         40 │      40 │        0 │        0 │             0 │           0 │
+│ libm.a                           │        782 │    0 │     0 │        0 │     0 │     0 │     0 │     0 │        774 │   774 │          8 │       8 │        0 │        0 │             0 │           0 │
+│ libcxx.a                         │        635 │    0 │     0 │        0 │    28 │    20 │     8 │     0 │        607 │   607 │          0 │       0 │        0 │        0 │             0 │           0 │
+│ libesp_vfs_console.a             │        599 │    0 │     0 │        0 │    12 │    12 │     0 │     0 │        407 │   407 │        180 │     180 │        0 │        0 │             0 │           0 │
+│ libesp_rom.a                     │        511 │   68 │    68 │        0 │   379 │     0 │     4 │   375 │         64 │    64 │          0 │       0 │        0 │        0 │             0 │           0 │
+│ libxt_hal.a                      │        437 │    0 │     0 │        0 │   405 │     0 │     0 │   405 │          0 │     0 │         32 │      32 │        0 │        0 │             0 │           0 │
+│ libesp_timer.a                   │        425 │   57 │    57 │        0 │    20 │    20 │     0 │     0 │        332 │   332 │         16 │      16 │        0 │        0 │             0 │           0 │
+│ libefuse.a                       │        253 │    0 │     0 │        0 │     0 │     0 │     0 │     0 │        229 │   229 │         24 │      24 │        0 │        0 │             0 │           0 │
+│ libapp_update.a                  │        192 │    0 │     0 │        0 │     4 │     4 │     0 │     0 │        158 │   158 │         30 │      30 │        0 │        0 │             0 │           0 │
+│ libpthread.a                     │        114 │    0 │     0 │        0 │    12 │     4 │     8 │     0 │        102 │   102 │          0 │       0 │        0 │        0 │             0 │           0 │
+│ libstdc++.a                      │        114 │    0 │     0 │        0 │     5 │     5 │     0 │     0 │        105 │   105 │          4 │       4 │        0 │        0 │             0 │           0 │
+│ libgcc.a                         │         98 │    0 │     0 │        0 │     0 │     0 │     0 │     0 │         98 │    98 │          0 │       0 │        0 │        0 │             0 │           0 │
+│ libnvs_flash.a                   │         25 │    0 │     0 │        0 │     4 │     4 │     0 │     0 │         17 │    17 │          4 │       4 │        0 │        0 │             0 │           0 │
+│ libesp_security.a                │         20 │    0 │     0 │        0 │     0 │     0 │     0 │     0 │         12 │    12 │          8 │       8 │        0 │        0 │             0 │           0 │
+│ libesp_phy.a                     │          5 │    0 │     0 │        0 │     0 │     0 │     0 │     0 │          5 │     5 │          0 │       0 │        0 │        0 │             0 │           0 │
+│ libnvs_sec_provider.a            │          5 │    0 │     0 │        0 │     0 │     0 │     0 │     0 │          5 │     5 │          0 │       0 │        0 │        0 │             0 │           0 │
+│ (exe)                            │          3 │    3 │     0 │        3 │     0 │     0 │     0 │     0 │          0 │     0 │          0 │       0 │        0 │        0 │             0 │           0 │
+└──────────────────────────────────┴────────────┴──────┴───────┴──────────┴───────┴───────┴───────┴───────┴────────────┴───────┴────────────┴─────────┴──────────┴──────────┴───────────────┴─────────────┘

@@ -1,0 +1,14 @@
+# before the benchmark passes
+H free_internal=301788 min_free_internal=301788 largest_block=237568 arena_used=1164 arena_reserved=16384 main_task_stack_high_water_free_bytes=4968 psram_total=0
+# pass 0
+BH bench_task_stack_high_water_free_bytes=12556
+# pass 1
+BH bench_task_stack_high_water_free_bytes=12556
+# pass 2
+BH bench_task_stack_high_water_free_bytes=12556
+# pass 3
+BH bench_task_stack_high_water_free_bytes=12556
+# pass 4
+BH bench_task_stack_high_water_free_bytes=12556
+# after the 5 benchmark passes
+H free_internal=301788 min_free_internal=284964 largest_block=237568 arena_used=1164 arena_reserved=16384 main_task_stack_high_water_free_bytes=4968 psram_total=0

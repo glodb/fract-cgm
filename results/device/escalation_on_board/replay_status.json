@@ -1,0 +1,13 @@
+{
+ "seconds": 157.38950610160828,
+ "events": [],
+ "bad_lines": [],
+ "n_bad_lines": 0,
+ "series_q": {
+  "0": "Q scored=2580 sent=104 bytes=15808 qthr=-50",
+  "1": "Q scored=864 sent=38 bytes=2128 qthr=-50",
+  "2": "Q scored=2580 sent=114 bytes=17328 qthr=-50",
+  "3": "Q scored=2589 sent=78 bytes=11856 qthr=-50",
+  "4": "Q scored=1044 sent=104 bytes=5824 qthr=-50"
+ }
+}

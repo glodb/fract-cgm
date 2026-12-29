@@ -1,0 +1,83 @@
+{
+ "purpose": "Paper 1 final device numbers: one build, the committed escalation firmware",
+ "git_commit": "3d8b2d0",
+ "tree_hash": "ebc0a469c44ea6f7d42e038301e079cc244fcfbd",
+ "idf": "v5.4",
+ "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+ "tflm": "1.4.4",
+ "esp_nn": "1.6.0",
+ "build_flags_note": "same flags for all builds; escalation on = -DS1_ESC=1 (main.cc default); timing build adds -DS1_TIMING",
+ "built_from": "clean copy: git archive 3d8b2d0 firmware_escalation + untracked model_data.h, stage1_params.h, data/golden_raw.bin, managed_components",
+ "untracked_input_sha256": {
+  "model_data_h": "5035f88de2fdc286d70a5040603a96559b1b7c4429cd86bee8e19d17631df18d",
+  "stage1_params_h": "5ee7653293c591c4003b1ddc0ab870752a29b3b812146123d16b64a45270dada",
+  "golden_raw_bin": "a07a59b1561dbcc6dca021f4e78ae0c8ff6d56380b52e1b382dc442d55d63692"
+ },
+ "esc_params_h": "#define ESC_QTHR (-50)",
+ "sdkconfig": {
+  "240": {
+   "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": "240",
+   "CONFIG_COMPILER_OPTIMIZATION_PERF": "y",
+   "CONFIG_SPIRAM": null,
+   "CONFIG_BT_ENABLED": null,
+   "CONFIG_ESP_MAIN_TASK_STACK_SIZE": "8192",
+   "CONFIG_PM_ENABLE": null,
+   "CONFIG_ESPTOOLPY_FLASHSIZE": "\"16MB\"",
+   "CONFIG_ESPTOOLPY_FLASHFREQ": "\"80m\"",
+   "CONFIG_ESP32S3_INSTRUCTION_CACHE_SIZE": "0x4000",
+   "CONFIG_ESP32S3_DATA_CACHE_SIZE": "0x8000"
+  },
+  "160": {
+   "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": "160",
+   "CONFIG_COMPILER_OPTIMIZATION_PERF": "y",
+   "CONFIG_SPIRAM": null,
+   "CONFIG_BT_ENABLED": null,
+   "CONFIG_ESP_MAIN_TASK_STACK_SIZE": "8192",
+   "CONFIG_PM_ENABLE": null,
+   "CONFIG_ESPTOOLPY_FLASHSIZE": "\"16MB\"",
+   "CONFIG_ESPTOOLPY_FLASHFREQ": "\"80m\"",
+   "CONFIG_ESP32S3_INSTRUCTION_CACHE_SIZE": "0x4000",
+   "CONFIG_ESP32S3_DATA_CACHE_SIZE": "0x8000"
+  },
+  "80": {
+   "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": "80",
+   "CONFIG_COMPILER_OPTIMIZATION_PERF": "y",
+   "CONFIG_SPIRAM": null,
+   "CONFIG_BT_ENABLED": null,
+   "CONFIG_ESP_MAIN_TASK_STACK_SIZE": "8192",
+   "CONFIG_PM_ENABLE": null,
+   "CONFIG_ESPTOOLPY_FLASHSIZE": "\"16MB\"",
+   "CONFIG_ESPTOOLPY_FLASHFREQ": "\"80m\"",
+   "CONFIG_ESP32S3_INSTRUCTION_CACHE_SIZE": "0x4000",
+   "CONFIG_ESP32S3_DATA_CACHE_SIZE": "0x8000"
+  }
+ },
+ "sdkconfig_stage1": {
+  "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": "240",
+  "CONFIG_COMPILER_OPTIMIZATION_PERF": "y",
+  "CONFIG_SPIRAM": null,
+  "CONFIG_BT_ENABLED": null,
+  "CONFIG_ESP_MAIN_TASK_STACK_SIZE": "8192",
+  "CONFIG_PM_ENABLE": null,
+  "CONFIG_ESPTOOLPY_FLASHSIZE": "\"16MB\"",
+  "CONFIG_ESPTOOLPY_FLASHFREQ": "\"80m\"",
+  "CONFIG_ESP32S3_INSTRUCTION_CACHE_SIZE": "0x4000",
+  "CONFIG_ESP32S3_DATA_CACHE_SIZE": "0x8000"
+ },
+ "image_sha256": {
+  "full240": "d046b850821df156af84715bd094caa0a9358e61207745f86adf3bccd9654901",
+  "full160": "ee10f5d1a62175c6aba41004755fdc78508057571b64f62dc345af766731d7dc",
+  "full80": "677b4e7642839909b0814953618cbb0aff3d21c666ade4d044ccf095ea9f04c2",
+  "stage1_16k": "4b6541c53cb853e04874b528cfbc8a0eacbb6171fb7abed5e5ed3bc90c877f2f",
+  "stage1_2k": "4e654b736f1aebf64d279edbd8838567bedf59eb37515b9c64fd9541a0957ab1",
+  "baseline": "c1b01372dab432b6b2c3b5a35ea4b681f502c008d2fbb70dc3bfe5a15463976b"
+ },
+ "cmake_args": {
+  "full240": "-D S1_ESC=1",
+  "full160": "-D S1_ESC=1, SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.f160",
+  "full80": "-D S1_ESC=1, SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.f80",
+  "stage1_16k": "-D S1_VARIANT=stage1 -D S1_ESC=1",
+  "stage1_2k": "-D S1_VARIANT=stage1 -D S1_ARENA=2048 -D S1_ESC=1",
+  "baseline": "-D S1_VARIANT=baseline"
+ }
+}

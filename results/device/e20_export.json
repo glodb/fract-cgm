@@ -1,0 +1,19 @@
+{
+ "sha256": "71c2e5a68f1cbe9f226415feea1301bdb3f48cc1eaf9079eb43b8dad85c91d87",
+ "bytes": 4880,
+ "input_dtype": "<class 'numpy.int8'>",
+ "output_dtype": "<class 'numpy.int8'>",
+ "input_scale": 0.0470588244497776,
+ "input_zero_point": -1,
+ "output_scale": 0.05040757358074188,
+ "output_zero_point": -3,
+ "ops": [
+  "Op#0 FULLY_CONNECTED(T#0, T#6, T#5[2697, -523, 867, 852, -783, ...]) -> [T#7]",
+  "Op#1 FULLY_CONNECTED(T#7, T#4, T#3[3748, -1187, 0, -983, 2684, ...]) -> [T#8]",
+  "Op#2 FULLY_CONNECTED(T#8, T#2, T#1[-1292]) -> [T#9]"
+ ],
+ "tf": "2.22.0",
+ "thr_float": 0.30356962625797,
+ "thr_logit": -0.8303568270575491,
+ "keras_vs_torch_note": "weights copied from results/stage1_models.pt (cutoff)"
+}

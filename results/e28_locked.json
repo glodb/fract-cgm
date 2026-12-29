@@ -1,0 +1,30 @@
+{
+ "design": "V2p",
+ "threshold_index": {
+  "cascade__V2p@0.2": {
+   "index": 7,
+   "value": 0.43069883893191124
+  },
+  "cascade__V2p@0.1": {
+   "index": 9,
+   "value": 0.634930460622741
+  },
+  "stage1_alone@0.2": {
+   "index": 15,
+   "value": 0.4175788284004327
+  },
+  "stage1_alone@0.1": {
+   "index": 17,
+   "value": 0.5677393888166057
+  },
+  "kalman_chi2@0.2": {
+   "index": 13,
+   "value": 51.37584219930483
+  },
+  "kalman_chi2@0.1": {
+   "index": 14,
+   "value": 66.20051975132516
+  }
+ },
+ "variants_tried": 5
+}

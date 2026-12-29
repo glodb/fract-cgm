@@ -1,0 +1,21 @@
+{
+ "timeout_min": {
+  "5": 60.0,
+  "15": 30.0
+ },
+ "rule": "smallest candidate with timeout-only false alarms <= 0.1/patient-day on validation persons (seeds 200-204); else the largest candidate",
+ "budget": 0.1,
+ "candidates": {
+  "5": [
+   15,
+   30,
+   45,
+   60
+  ],
+  "15": [
+   30,
+   45,
+   60
+  ]
+ }
+}

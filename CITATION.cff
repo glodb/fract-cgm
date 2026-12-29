@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "FRACT: Forecast-Residual Attack-and-Fault Cascade for TinyML"
+version: 1.0.0
+authors:
+  - family-names: Zahid
+    given-names: Aafaq
+license: MIT
+doi: 10.5281/zenodo.25745881

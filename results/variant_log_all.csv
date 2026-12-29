@@ -1,0 +1,45 @@
+experiment,variant,eval_set,date,recall_at_fa_0_2,recall_at_fa_0_1
+E28,cascade__V0,"DEV1 (val-role group 1, inj seed 300)",2026-12-21,0.3142489270386266,0.27473533619456364
+E28,cascade__V1,"DEV1 (val-role group 1, inj seed 300)",2026-12-21,0.32304390888081874,0.27636802575107294
+E28,cascade__V2,"DEV1 (val-role group 1, inj seed 300)",2026-12-21,0.3209339568253155,0.283352157217077
+E28,cascade__V1p,"DEV1 (val-role group 1, inj seed 300)",2026-12-21,0.32088698140200284,0.27146502725901867
+E28,cascade__V2p,"DEV1 (val-role group 1, inj seed 300)",2026-12-21,0.33061113461887204,0.2838049892703863
+E28,stage1_alone,"DEV1 (val-role group 1, inj seed 300)",2026-12-21,0.2752618025751073,0.21816230979321108
+E28,kalman_chi2,"DEV1 (val-role group 1, inj seed 300)",2026-12-21,0.1443729136862184,0.12112758486149044
+E28,cascade__V2p (locked),"DEV2 (val-role group 2, inj seed 301), single run",2026-12-21,0.3160377358490566,0.28773584905660377
+E31 round A,G0,"train-role group 2, inj seed 400",2026-12-21,0.31056151940545,0.27615485500558606
+E31 round A,G0p,"train-role group 2, inj seed 400",2026-12-21,0.3123526146931814,0.28054500412881916
+E31 round A,G1,"train-role group 2, inj seed 400",2026-12-21,0.31547678291161046,0.27331875391330385
+E31 round A,G1p,"train-role group 2, inj seed 400",2026-12-21,0.3220874379223317,0.2737291672216155
+E31 round A,G2,"train-role group 2, inj seed 400",2026-12-21,0.31979143564940427,0.2726777588418223
+E31 round A,G2p,"train-role group 2, inj seed 400",2026-12-21,0.3265370467682606,0.276597853014038
+E31 round A,G2d6,"train-role group 2, inj seed 400",2026-12-21,0.31791280352047163,0.2798788879713735
+E31 round A,G2d6p,"train-role group 2, inj seed 400",2026-12-21,0.3259124690338563,0.27862773065085206
+E31 round A,stage1_alone,"train-role group 2, inj seed 400",2026-12-21,0.28113051742673295,0.22866151189850614
+E31 round A,kalman_chi2,"train-role group 2, inj seed 400",2026-12-21,0.16266378258296005,0.1399264908275449
+E30,ae_small,"DEV1 (val-role group 1, inj seed 300)",2026-12-21,0.029092581238503987,0.016173480912581886
+E30,ae_large,"DEV1 (val-role group 1, inj seed 300)",2026-12-21,0.026209856445167976,0.009373780725712056
+E32,stage1__B,"DEV1 (val-role group 1, inj seed 300), MetaboNet persons with usable insulin",2026-12-21,0.25206813681421025,0.21121737234552826
+E32,stage1__I,"DEV1 (val-role group 1, inj seed 300), MetaboNet persons with usable insulin",2026-12-21,0.2408028891215838,0.20899216524216524
+E32,stage1__IC,"DEV1 (val-role group 1, inj seed 300), MetaboNet persons with usable insulin",2026-12-21,0.24015503185129639,0.205504847032871
+E32,stage1__If,"DEV1 (val-role group 1, inj seed 300), MetaboNet persons with usable insulin",2026-12-21,0.24684594022648917,0.21130099113197706
+E32,stage1__Ic,"DEV1 (val-role group 1, inj seed 300), MetaboNet persons with usable insulin",2026-12-21,0.2499578649815322,0.2143655155372647
+E33,stage2_filter__A0,"fresh decision persons (train groups 4,5; val group 3; inj seed 500), MetaboNet usable insulin",2026-12-21,0.3443749571732338,0.2986586211793493
+E33,stage2_filter__A1,"fresh decision persons (train groups 4,5; val group 3; inj seed 500), MetaboNet usable insulin",2026-12-21,0.3422226216340583,0.29280950906792563
+E33,stage2_filter__A2,"fresh decision persons (train groups 4,5; val group 3; inj seed 500), MetaboNet usable insulin",2026-12-21,0.34554650974942286,0.29680923389142566
+T1,"cascade@0.2 recall scoring CUR (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,0.336322869955157,
+T1,"cascade@0.2 recall scoring LE (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,0.33183856502242154,
+T1,"cascade@0.2 recall scoring LT (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,0.3295964125560538,
+T1,"cascade@0.1 recall scoring CUR (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,,0.2802690582959641
+T1,"cascade@0.1 recall scoring LE (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,,0.2757847533632287
+T1,"cascade@0.1 recall scoring LT (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,,0.26681614349775784
+T1,"stage1_alone@0.2 recall scoring CUR (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,0.24887892376681614,
+T1,"stage1_alone@0.2 recall scoring LE (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,0.242152466367713,
+T1,"stage1_alone@0.2 recall scoring LT (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,0.2399103139013453,
+T1,"stage1_alone@0.1 recall scoring CUR (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,,0.2085201793721973
+T1,"stage1_alone@0.1 recall scoring LE (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,,0.2062780269058296
+T1,"stage1_alone@0.1 recall scoring LT (all types except drift, thresholds locked, no tuning)","DEV1 (val-role group 1, inj seed 300)",2026-12-22,,0.2040358744394619
+T1,"cascade@0.2 false alarms per day: current 0.165, no grace 0.305","DEV1 (val-role group 1, inj seed 300)",2026-12-22,,
+T1,"stage1_alone@0.2 false alarms per day: current 0.141, no grace 0.197","DEV1 (val-role group 1, inj seed 300)",2026-12-22,,
+T1,"cascade@0.1 false alarms per day: current 0.073, no grace 0.189","DEV1 (val-role group 1, inj seed 300)",2026-12-22,,
+T1,"stage1_alone@0.1 false alarms per day: current 0.064, no grace 0.088","DEV1 (val-role group 1, inj seed 300)",2026-12-22,,

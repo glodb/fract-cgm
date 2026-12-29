@@ -1,0 +1,50 @@
+# ---- data: never commit glucose data in any form ----
+data/*
+!data/clean/
+data/clean/*
+!data/clean/summary.md
+!data/splits/
+data/splits/*
+!data/splits/summary.md
+experiment_data/
+*.parquet
+*.npz
+*.npy
+*.zip
+*.gz
+*.pkl
+# stored readings and windows that are rebuilt by scripts/build_stored_inputs.sh
+firmware/data/
+firmware_escalation/data/
+results/device/golden_*.csv
+results/phone/stream_*.bin
+results/phone/pc_features_*.npz
+results/phone/pc_reference.csv
+# per-person result tables
+results/**/*per_series*
+results/**/*_counts*
+results/**/*_events*
+results/**/*per_person*
+# builds, caches, local tools
+.venv*/
+__pycache__/
+.pytest_cache/
+*.pyc
+firmware*/build*/
+firmware*/managed_components/
+firmware*/sdkconfig
+firmware*/sdkconfig_*
+phone_cli/build/
+phone_tools/
+logs/
+*.log
+.env
+.DS_Store
+# trained weights are not part of this version (see README, "Training the models again")
+*.pt
+*.tflite
+results/phone/model.bin
+results/phone/filter_retrained.json
+results/timefix/e28_filter_*.json
+firmware*/main/model_data.h
+firmware*/main/stage1_params.h

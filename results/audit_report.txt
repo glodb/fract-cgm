@@ -1,0 +1,100 @@
+
+====================================================================================================
+A. identity and splits
+====================================================================================================
+patients: 1975  patient_id strings used by more than one (dataset, source): 0
+  ids shared across different datasets: 0  examples: []
+PASS  split2_patients_s0: no person appears in more than one role (violations: 0)
+PASS  split2_patients_s1: no person appears in more than one role (violations: 0)
+PASS  split2_patients_s2: no person appears in more than one role (violations: 0)
+PASS  split3_shanghai_t1dm: no person appears in more than one role (violations: 0)
+PASS  split3_shanghai_t2dm: no person appears in more than one role (violations: 0)
+PASS  split3_cgmacros: no person appears in more than one role (violations: 0)
+PASS  CV test folds are pairwise disjoint by (dataset, patient_id)
+PASS  fold 0: train/val/test disjoint (n=303/89/89)
+PASS  fold 1: train/val/test disjoint (n=286/95/100)
+PASS  fold 2: train/val/test disjoint (n=286/95/100)
+PASS  fold 3: train/val/test disjoint (n=289/95/97)
+PASS  fold 4: train/val/test disjoint (n=291/95/95)
+persons by (dataset,patient_id): 481  distinct patient_id strings: 481 (bootstrap groups by the string)
+PASS  no two CV test persons share a patient_id string (patient bootstrap does not merge persons)
+windows of 24 readings found in more than one person: 0  examples: []
+PASS  no identical 24-reading sequence appears in two different persons (collisions: 0)
+
+====================================================================================================
+B. injection integrity (validation persons, seed 200)
+====================================================================================================
+PASS  rows outside labelled events equal the clean data (changed rows outside events: 0)
+events: 608 (types x count)
+                n  rows_med  frac_changed_median  share_events_unchanged  max_abs_median
+type                                                                                    
+bias           53      40.0                1.000                   0.000          20.000
+delay          63      25.0                1.000                   0.000          33.000
+drift          26     809.0                0.952                   0.000          24.490
+dropout        66      21.5                1.000                   0.000           0.000
+frozen         81      17.0                0.923                   0.000          34.000
+hypo_masking   34      13.0                0.914                   0.000          44.000
+noise_spike    59      17.0                0.600                   0.051          40.708
+pisa           49      13.0                0.789                   0.000          20.000
+ramp           58      42.0                0.970                   0.000          77.500
+replay         53      23.0                1.000                   0.000         103.000
+stealthy_meal  66      16.0                1.000                   0.000          18.000
+  (share_events_unchanged = events where fewer than 5% of their rows differ from the clean data: they cannot be detected by any method)
+injected readings with decimals vs normal, by type (after the rounding fix):
+t
+bias             0.013
+delay            0.045
+drift            0.100
+dropout          0.000
+frozen           0.020
+hypo_masking     0.021
+noise_spike      0.057
+normal           0.057
+pisa             0.092
+ramp             0.051
+replay           0.015
+stealthy_meal    0.063
+
+====================================================================================================
+C. causality and no peeking (stage-1 features, forecaster residual, stage-2 windows)
+====================================================================================================
+PASS  features at rows <= t do not change when readings after t change (columns that changed: [])
+PASS  features do not read the clean column, the gap flag or the labels (max change when they are destroyed: 0.00e+00)
+PASS  stage-2 windows depend only on glucose_obs
+note: stage_1 feature 'g' uses ffill().bfill(): the first rows before the first valid reading are back-filled (affects only the start of a series)
+
+====================================================================================================
+D. nuisance-property leak scan: AUROC of single 'uninformative' properties, injected type vs normal rows (0.5 = no information)
+====================================================================================================
+                   n  has_decimals  value_mod_5  last_digit  minute_of_hour  seconds  dt_prev_min  position_in_series  day_index  is_nan  same_as_prev
+type                                                                                                                                                  
+bias            2119         0.478        0.496       0.506           0.501    0.503        0.497               0.449      0.469   0.487         0.502
+delay           1673         0.494        0.501       0.513           0.504    0.501        0.507               0.466      0.480   0.495         0.501
+drift          19853         0.522        0.512       0.508           0.508    0.493        0.520               0.503      0.476   0.496         0.509
+dropout         1503         0.472        0.016       0.016           0.504    0.493        0.496               0.446      0.439   0.984         0.450
+frozen          1513         0.482        0.492       0.506           0.495    0.504        0.496               0.536      0.532   0.487         0.922
+hypo_masking     562         0.482        0.534       0.612           0.507    0.493        0.546               0.517      0.519   0.492         0.867
+noise_spike      893         0.500        0.502       0.500           0.499    0.520        0.495               0.532      0.543   0.497         0.474
+pisa             688         0.517        0.482       0.486           0.497    0.493        0.506               0.523      0.549   0.508         0.482
+ramp            2371         0.497        0.459       0.455           0.498    0.493        0.492               0.525      0.545   0.503         0.525
+replay          1200         0.479        0.508       0.505           0.495    0.493        0.490               0.494      0.501   0.484         0.501
+stealthy_meal   1069         0.503        0.503       0.513           0.505    0.501        0.502               0.503      0.493   0.495         0.482
+  expected to differ from 0.5 legitimately: is_nan and same_as_prev for dropout / frozen / replay; day_index/position for drift (it starts late in the series). Anything else far from 0.5 is a candidate leak.
+candidates (|AUROC-0.5| > 0.12, not on the expected list): [('dropout', 'value_mod_5', np.float64(0.016)), ('dropout', 'last_digit', np.float64(0.016)), ('hypo_masking', 'same_as_prev', np.float64(0.867))]
+
+====================================================================================================
+E. metric loopholes: trivial detectors through the real evaluation code (validation persons, seed 200)
+====================================================================================================
+                                detector  event_recall  false_alarms_per_day  precision  share_of_readings_in_alarm
+oracle (alarm only inside event windows)         0.926                 0.000      1.000                       0.047
+                               always on         0.926                21.985      0.065                       0.965
+                  alarm every other hour         0.528                11.015      0.049                       0.044
+                random, 0.5 episodes/day         0.026                 0.419      0.065                       0.002
+                       random, 5 per day         0.212                 4.149      0.054                       0.018
+                      random, 50 per day         0.832                18.285      0.056                       0.185
+                                   never         0.000                 0.000        NaN                       0.000
+PASS  an always-on alarm is NOT rewarded: it shows 21.98 false alarms/day, recall 0.93 (a metric that counts only episodes lets one endless alarm look perfect)
+oracle recall by type: {'bias': 1.0, 'delay': 1.0, 'drift': 1.0, 'dropout': 0.32, 'frozen': 1.0, 'hypo_masking': 1.0, 'noise_spike': 1.0, 'pisa': 1.0, 'ramp': 1.0, 'replay': 1.0, 'stealthy_meal': 1.0}
+PASS  oracle reaches recall ~1 for every type except dropout (a gap has no readings to alarm on: ceiling shown above)
+
+FLAGS: none

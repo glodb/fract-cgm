@@ -1,0 +1,46 @@
+cpu_mhz,sampling,part,count,repeats,median_us,p95_us,max_us,method
+240,5 min,features_rules,116640,3,45.770833333333336,45.80833333333333,92.82083333333334,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,5 min,forecaster,114735,3,9.1375,9.1375,98.72916666666667,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,5 min,invoke,116640,3,33.03333333333333,33.0375,89.92916666666666,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,5 min,escalation_step,116640,3,0.7624999999999998,0.7625,25.866666666666667,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,5 min,total,116640,3,88.7,92.09166666666667,190.225,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,15 min,features_rules,28800,3,37.979166666666664,38.02916666666667,60.295833333333334,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,15 min,forecaster,28380,3,6.474999999999999,6.475,71.09166666666667,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,15 min,invoke,28800,3,33.03333333333333,33.7,98.45416666666667,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,15 min,escalation_step,28800,3,0.7624999999999998,2.0541666666666667,6.391666666666667,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,15 min,total,28800,3,78.2625,80.075,162.975,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,all,features_rules,145440,3,45.49583333333333,45.80416666666667,92.82083333333334,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,all,forecaster,143115,3,9.1375,9.1375,98.72916666666667,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,all,invoke,145440,3,33.03333333333333,33.0375,98.45416666666667,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,all,escalation_step,145440,3,0.7624999999999998,0.7625,25.866666666666667,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+240,all,total,145440,3,88.45,90.71312499999995,190.225,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,5 min,features_rules,116640,3,68.65625,68.7125,106.94375,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,5 min,forecaster,114735,3,13.706250000000002,13.70625,100.9125,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,5 min,invoke,116640,3,48.19375,48.53125,107.825,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,5 min,escalation_step,116640,3,1.14375,1.14375,26.1625,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,5 min,total,116640,3,131.6375,136.75,229.5375,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,15 min,features_rules,28800,3,56.99375,57.04375,74.3375,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,15 min,forecaster,28380,3,9.7125,9.7125,78.98125,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,15 min,invoke,28800,3,48.1875,49.5625,113.5,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,15 min,escalation_step,28800,3,1.14375,3.08125,9.2625,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,15 min,total,28800,3,116.02395833333333,118.275,195.7,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,all,features_rules,145440,3,68.24375,68.70625,106.94375,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,all,forecaster,143115,3,13.706250000000002,13.70625,100.9125,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,all,invoke,145440,3,48.19375,48.53125,113.5,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,all,escalation_step,145440,3,1.14375,1.14375,26.1625,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+160,all,total,145440,3,131.5,134.1625,229.5375,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,5 min,features_rules,116640,3,137.3125,137.425,158.5125,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,5 min,forecaster,114735,3,27.412500000000005,27.4125,107.275,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,5 min,invoke,116640,3,94.4875,94.4875,155.2125,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,5 min,escalation_step,116640,3,2.2875,2.2875,29.2,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,5 min,total,116640,3,261.5,272.4125,340.85,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,15 min,features_rules,28800,3,113.9875,115.76312499999999,132.475,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,15 min,forecaster,28380,3,19.425,19.425,78.625,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,15 min,invoke,28800,3,94.4875,96.5,168.8875,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,15 min,escalation_step,28800,3,2.2875,6.1625,17.7375,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,15 min,total,28800,3,230.22083333333333,236.113125,303.65,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,all,features_rules,145440,3,136.4875,137.425,158.5125,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,all,forecaster,143115,3,27.412500000000005,27.4125,107.275,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,all,invoke,145440,3,94.4875,95.0625,168.8875,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,all,escalation_step,145440,3,2.2875,2.2875,29.2,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0
+80,all,total,145440,3,260.725,271.7,340.85,cycle counter / cpu_hz; mean of 3 repeat medians; worst p95 and max of 3 repeats; escalation firmware 3d8b2d0

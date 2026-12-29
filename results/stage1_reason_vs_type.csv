@@ -1,0 +1,6 @@
+reason,bias,delay,drift,frozen,hypo_masking,hypo_masking_naive,noise_spike,normal,pisa,ramp,replay,stealthy_meal
+nn,615,518,790,414,22,483,2191,13070,147,100,1241,125
+r_frozen,284,52,521,9167,267,3626,15,4708,31,2350,23,6
+r_pisa,64,46,234,0,1,4,365,2147,15,23,46,13
+r_range,101,10,94,0,0,0,120,888,42,476,2,12
+r_rate,127,78,534,0,1,6,1330,4645,36,46,224,45

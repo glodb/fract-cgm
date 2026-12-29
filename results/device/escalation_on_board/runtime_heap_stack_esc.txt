@@ -1,0 +1,7 @@
+# before replay
+H free_internal=301788 min_free_internal=301788 largest_block=237568 arena_used=1164 arena_reserved=16384 main_task_stack_high_water_free_bytes=4968 psram_total=0
+# after the full golden replay (second run)
+H free_internal=301788 min_free_internal=301788 largest_block=237568 arena_used=1164 arena_reserved=16384 main_task_stack_high_water_free_bytes=4968 psram_total=0
+# after one benchmark pass over the golden set (comparable to the old 'after the full golden run' reading)
+H free_internal=301788 min_free_internal=284964 largest_block=237568 arena_used=1164 arena_reserved=16384 main_task_stack_high_water_free_bytes=4968 psram_total=0
+BH bench_task_stack_high_water_free_bytes=12556

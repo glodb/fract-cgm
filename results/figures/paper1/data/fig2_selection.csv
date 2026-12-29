@@ -1,0 +1,13 @@
+type,n_events_dev1_5min,n_candidates,chosen_duration_min,window_min
+pisa,38,21,60.0,300.0
+frozen,32,18,75.0,315.0
+dropout,34,21,85.0,325.0
+noise_spike,45,28,65.0,305.0
+drift,17,2,3100.0,4855.0
+bias,42,2,225.0,555.0
+ramp,47,5,175.0,435.0
+replay,27,17,115.0,355.0
+delay,45,34,125.0,365.0
+stealthy_meal,54,8,80.0,320.0
+hypo_masking,14,9,65.0,305.0
+hypo_masking_naive,13,10,60.0,300.0
